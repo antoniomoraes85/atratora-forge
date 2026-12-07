@@ -1,3 +1,7 @@
+# Piloto Vetor Viário — 07/12/2026 (branch de revisão)
+
+- Novo módulo estatístico, agregados preliminares e gráficos SVG; publicação condicionada à validação de fontes e testes. Previsão ainda não implementada.
+
 # CHANGELOG
 
 Todas as alterações notáveis neste projeto serão documentadas neste arquivo.

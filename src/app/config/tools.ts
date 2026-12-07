@@ -96,6 +96,17 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     deliveryVersion: 'Fase futura',
     tags: ['fraude', 'incidente', 'registros', 'correlacao', 'logs', 'investigacao'],
   },
+  {
+    id: 'vetor-viario',
+    title: 'Vetor Viário — Estatística de Sinistros',
+    description: 'Indicadores históricos de sinistros, ranking de delegacias e materiais preliminares; previsão em pesquisa.',
+    category: 'Análise',
+    status: 'available',
+    path: '/tools/vetor-viario',
+    iconName: 'Activity',
+    deliveryVersion: 'Piloto estatístico',
+    tags: ['sinistro','acidente','segurança viária','dados abertos','estatística','prevenção'],
+  },
   // Ferramentas existentes, com rotas e funcionamento preservados.
   {
     id: 'vetor-forense',

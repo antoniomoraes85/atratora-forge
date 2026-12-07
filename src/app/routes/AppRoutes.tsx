@@ -23,6 +23,8 @@ const VetorForense = React.lazy(() =>
   import('../../modules/vetor-forense/components/VetorForense').then(m => ({ default: m.VetorForense }))
 );
 
+const VetorViario = React.lazy(() => import('../../modules/vetor-viario/VetorViario').then(m => ({ default: m.VetorViario })));
+
 const LoadingFallback = () => (
   <div style={{ padding: '60px', textAlign: 'center', color: 'var(--text-dim)' }}>
     Carregando módulo...
@@ -52,6 +54,8 @@ export const AppRoutes: React.FC = () => {
               </Suspense>
             }
           />
+
+          <Route path="/tools/vetor-viario" element={<Suspense fallback={<LoadingFallback />}><VetorViario /></Suspense>} />
 
           <Route path="/guides" element={<Guides />} />
 

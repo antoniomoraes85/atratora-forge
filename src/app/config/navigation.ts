@@ -23,6 +23,7 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'explorar', title: 'EXPLORAR', items: [
       { label: 'Home', path: '/', iconName: 'Home', description: 'Apresentação e acesso rápido' },
       { label: 'Funcionalidades', path: '/features', iconName: 'LayoutGrid', description: 'Descubra cada recurso' },
+      { label: 'Vetor Viário', path: '/tools/vetor-viario', iconName: 'Route', description: 'Estatística de sinistros' },
       { label: 'Catálogo', path: '/tools', iconName: 'Wrench', description: 'Todas as ferramentas' },
     ],
   },

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "period_start": "2024-01-01",
+  "period_end": "2026-10-31",
+  "status": "preliminar",
+  "provenance": "Arquivos fornecidos ao projeto; portal oficial de referência localizado, equivalência dos hashes com os downloads oficiais ainda não verificada.",
+  "source_url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf",
+  "dictionary_url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dicionario-acidentes",
+  "rows": 1697037,
+  "scopes": {
+    "Brasil": {
+      "all": 206943,
+      "fatal": 14833,
+      "grave_nonfatal": 43465,
+      "serious": 58298,
+      "indeterminate": 38297
+    },
+    "RS": {
+      "all": 13888,
+      "fatal": 783,
+      "grave_nonfatal": 2301,
+      "serious": 3084,
+      "indeterminate": 2395
+    },
+    "DEL01-RS": {
+      "all": 2789,
+      "fatal": 84,
+      "grave_nonfatal": 279,
+      "serious": 363,
+      "indeterminate": 418
+    }
+  },
+  "ranking": {
+    "DEL01-RS": {
+      "all": 2789,
+      "fatal": 84,
+      "grave_nonfatal": 279,
+      "serious": 363,
+      "indeterminate": 418
+    },
+    "DEL08-RS": {
+      "all": 1562,
+      "fatal": 113,
+      "grave_nonfatal": 306,
+      "serious": 419,
+      "indeterminate": 294
+    },
+    "DEL02-RS": {
+      "all": 1318,
+      "fatal": 83,
+      "grave_nonfatal": 251,
+      "serious": 334,
+      "indeterminate": 230
+    },
+    "DEL07-RS": {
+      "all": 1287,
+      "fatal": 83,
+      "grave_nonfatal": 183,
+      "serious": 266,
+      "indeterminate": 269
+    },
+    "DEL05-RS": {
+      "all": 1238,
+      "fatal": 37,
+      "grave_nonfatal": 224,
+      "serious": 261,
+      "indeterminate": 186
+    },
+    "DEL04-RS": {
+      "all": 1167,
+      "fatal": 74,
+      "grave_nonfatal": 211,
+      "serious": 285,
+      "indeterminate": 221
+    },
+    "DEL09-RS": {
+      "all": 934,
+      "fatal": 55,
+      "grave_nonfatal": 206,
+      "serious": 261,
+      "indeterminate": 179
+    },
+    "DEL03-RS": {
+      "all": 849,
+      "fatal": 40,
+      "grave_nonfatal": 118,
+      "serious": 158,
+      "indeterminate": 148
+    },
+    "DEL06-RS": {
+      "all": 849,
+      "fatal": 38,
+      "grave_nonfatal": 136,
+      "serious": 174,
+      "indeterminate": 112
+    },
+    "DEL10-RS": {
+      "all": 761,
+      "fatal": 94,
+      "grave_nonfatal": 159,
+      "serious": 253,
+      "indeterminate": 131
+    },
+    "DEL11-RS": {
+      "all": 440,
+      "fatal": 48,
+      "grave_nonfatal": 91,
+      "serious": 139,
+      "indeterminate": 78
+    },
+    "DEL12-RS": {
+      "all": 390,
+      "fatal": 21,
+      "grave_nonfatal": 90,
+      "serious": 111,
+      "indeterminate": 67
+    },
+    "DEL13-RS": {
+      "all": 304,
+      "fatal": 13,
+      "grave_nonfatal": 47,
+      "serious": 60,
+      "indeterminate": 62
+    }
+  },
+  "files": [
+    {
+      "name": "acidentes2024_todas_causas_tipos.csv",
+      "rows": 603839,
+      "accidents": 73202,
+      "sha256": "a6457e965dc360cc1bc7dd0fd90929b0a56dee085352f1d0d4e4b6b4f8b61300"
+    },
+    {
+      "name": "acidentes2025_todas_causas_tipos.csv",
+      "rows": 584010,
+      "accidents": 72529,
+      "sha256": "b48968a8017a9abda7b6149c894554c7cc3ca1c09257c7dedf2937ebce02e0d3"
+    },
+    {
+      "name": "acidentes2026_todas_causas_tipos.csv",
+      "rows": 509188,
+      "accidents": 61212,
+      "sha256": "efad67129f86b1502ac48a557ff0ffe7e6b5a4a3a6fc14e606e86ea1dfb62393"
+    }
+  ]
+}

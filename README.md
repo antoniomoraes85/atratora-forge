@@ -1,5 +1,7 @@
 # Vetor Forense
 
+> **Vetor Viário — piloto em revisão:** módulo de estatística de sinistros e segurança viária, com dados agregados preliminares, gráficos e folders. Previsão em pesquisa. [Escopo, fontes e plano de validação](docs/VETOR_VIARIO.md).
+
 **Versão:** 0.3.0 — Dashboard de expansão digital (31/10/2026)  
 **Ecossistema:** ATRATOR  
 

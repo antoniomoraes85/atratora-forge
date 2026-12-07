@@ -11,9 +11,9 @@ const plannedDigitalIds = [
 ];
 
 describe('Vetor Forense — coerência do novo catálogo', () => {
-  it('preserva as duas ferramentas atuais e suas rotas', () => {
+  it('preserva ferramentas existentes e inclui Vetor Viário', () => {
     const existing = getAvailableTools();
-    expect(existing.map(t => t.id).sort()).toEqual(['croqui-converter', 'vetor-forense']);
+    expect(existing.map(t => t.id).sort()).toEqual(['croqui-converter', 'vetor-forense', 'vetor-viario']);
     expect(existing.find(t => t.id === 'vetor-forense')?.path).toBe('/tools/vetor-forense');
     expect(existing.find(t => t.id === 'croqui-converter')?.path).toBe('/tools/croqui-converter');
   });
