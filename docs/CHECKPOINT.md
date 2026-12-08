@@ -9,3 +9,5 @@
 2026-12-08 • feat/explorador-cenarios • base d4e32df. Reprocessados três datatran e sete CSVs 2026; agregados reconciliados. Explorador com calendário, janelas, marginais clima/causa, período comum e avaliação retrospectiva. Próximo: validação CI, deploy; reproduzir via scenarios.py após inclusão, expandir cobertura e clima externo. Nenhum candidato promovido.
 
 2026-12-08 • PR 20 • incluído gerador scenarios.py, documentação de reprodução e teste de integridade. Próximo: CI e smoke visual, conferir se a reprodução byte a byte dos agregados coincide na próxima execução local.
+
+2026-12-08 • PR 20 • distribuição conjunta clima × causa adicionada a partir de datatran. Verificadas 140 células/área contra marginais. Próxima ação CI, teste visual e deploy. Sem exposição climática.

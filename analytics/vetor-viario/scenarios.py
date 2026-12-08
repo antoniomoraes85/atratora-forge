@@ -77,7 +77,7 @@ def run(root, dest):
     c=a.causa_acidente.fillna('').str.lower()
     a['cause']=np.select([c.str.contains('velocidade'),c.str.contains('ultrapassagem'),c.str.contains('álcool'),c.str.contains('reação'),c.str.contains('distância')],[0,1,2,3,4],default=5)
     counts=cal.groupby(['type','weekday']).size().reindex(DAY_INDEX,fill_value=0).tolist()
-    res={}; metrics={}; monthly={}; common={}
+    res={}; metrics={}; monthly={}; common={}; joint={}
     for name,v in [('Brasil',a),('RS',a[a.uf.eq('RS')]),('DEL01-RS',a[a.uf.eq('RS')&a.delegacia.eq('DEL01-RS')])]:
         m=v.groupby(v.date.dt.to_period('M')).serious.agg(['size','sum']).reindex(pd.period_range(START,END,freq='M'),fill_value=0)
         monthly[name]=pack(m.to_numpy().ravel())
@@ -92,6 +92,12 @@ def run(root, dest):
         if not ((wt.sum(axis=1)==ser).all() and (ct.sum(axis=1)==ser).all()):
             raise ValueError('Marginals disagree')
         res[name]=pack(np.column_stack([allc,ser,wt,ct]).ravel())
+        pairs=[]; last=-1
+        for (t,d,h,w,cause),count in q.groupby(['type','weekday','slot','weather','cause']).size().items():
+            index=(((t*7+d)*4+h)*5+w)*6+cause
+            pairs.extend([index-last-1,int(count)])
+            last=index
+        joint[name]=pack(pairs)
         panel=cal.merge(pd.DataFrame({'slot':range(4)}),how='cross').merge(v.groupby(['date','slot']).serious.sum().rename('y').reset_index(),how='left',on=['date','slot'])
         panel.y=panel.y.fillna(0)
         train=panel[panel.year.lt(2026)]
@@ -141,7 +147,7 @@ def run(root, dest):
         print(p.name,rows,qty,flush=True)
     i=pd.concat(IC).groupby(['scope','type','weekday','slot'])[['qty','speed']].sum()
     infra={s:pack(np.column_stack([i.loc[s].reindex(ix,fill_value=0).to_numpy(),common[s]]).ravel()) for s in ['Brasil','RS']}
-    result=dict(cutoff=END,counts=counts,infraCounts=icounts,scopes=res,infra=infra,metrics=metrics,monthly=monthly)
+    result=dict(cutoff=END,counts=counts,infraCounts=icounts,scopes=res,infra=infra,metrics=metrics,monthly=monthly,joint=joint)
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
     dest.with_suffix('.manifest.json').write_text(json.dumps(dict(crashes=[dict(file=p.name,sha256=sha(p)) for p in crash_files],infractions=manifest),ensure_ascii=False,indent=2),encoding='utf8')

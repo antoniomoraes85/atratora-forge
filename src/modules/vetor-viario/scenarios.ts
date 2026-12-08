@@ -9,6 +9,8 @@ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_
 export function decode(s:string){const out:number[]=[];let n=0,m=1;for(const ch of s){const x=alphabet.indexOf(ch);if(x<0)throw Error('Dado inválido');n+=(x&31)*m;if(x<32){out.push(n);n=0;m=1;}else m*=32;}if(m!==1)throw Error('Dado incompleto');return out;}
 const cells=Object.fromEntries(Object.entries(data.scopes).map(([k,v])=>[k,decode(v)]));
 const infra=Object.fromEntries(Object.entries(data.infra).map(([k,v])=>[k,decode(v)]));
+function expandJoint(s:string){const out=Array(4200).fill(0) as number[],pairs=decode(s);let pos=-1;for(let i=0;i<pairs.length;i+=2){pos+=pairs[i]+1;if(pos>=out.length)throw Error('Cubo inválido');out[pos]=pairs[i+1];}return out;}
+const joint=Object.fromEntries(Object.entries(data.joint).map(([k,v])=>[k,expandJoint(v)]));
 export const monthly=Object.fromEntries(Object.entries(data.monthly).map(([k,v])=>[k,decode(v)]));
 export const evaluation=data.metrics;
 export function calendarProfile(date:string){
@@ -19,11 +21,12 @@ export function calendarProfile(date:string){
 }
 export type Selection={type:number,day:number,slot:number};
 export function summarize(area:ScenarioArea,f:Selection){
- const totals=Array(13).fill(0) as number[], common=Array(4).fill(0) as number[];let windows=0,commonWindows=0;
+ const totals=Array(13).fill(0) as number[], common=Array(4).fill(0) as number[];let windows=0,commonWindows=0;const combined=Array(30).fill(0) as number[];
  for(let t=0;t<5;t++)for(let d=0;d<7;d++)for(let h=0;h<4;h++){
   if((f.type>=0&&t!==f.type)||(f.day>=0&&d!==f.day)||(f.slot>=0&&h!==f.slot))continue;
   const i=(t*7+d)*4+h;windows+=data.counts[t*7+d];for(let k=0;k<13;k++)totals[k]+=cells[area][i*13+k];
+  for(let k=0;k<30;k++)combined[k]+=joint[area][i*30+k];
   if(infra[area]){commonWindows+=data.infraCounts[t*7+d];for(let k=0;k<4;k++)common[k]+=infra[area][i*4+k];}
  }
- return {windows,all:totals[0],serious:totals[1],weather:totals.slice(2,7),causes:totals.slice(7,13),common:infra[area]?{windows:commonWindows,tickets:common[0],speed:common[1],crashes:common[2],serious:common[3]}:null};
+ return {combined,windows,all:totals[0],serious:totals[1],weather:totals.slice(2,7),causes:totals.slice(7,13),common:infra[area]?{windows:commonWindows,tickets:common[0],speed:common[1],crashes:common[2],serious:common[3]}:null};
 }
