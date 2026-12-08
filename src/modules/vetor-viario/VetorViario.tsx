@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import edition from './data/edition.json';
 import './vetor-viario.css';
-import { Predictor } from './Predictor';
+import { Predictor } from './PredictorPanel';
 
 type Scope = keyof typeof edition.scopes;
 type Metric = 'all' | 'serious' | 'fatal' | 'grave_nonfatal';
