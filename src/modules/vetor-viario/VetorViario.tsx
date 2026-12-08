@@ -7,19 +7,21 @@ import history from './data/historical.json';
 import './vetor-viario.css';
 import { InfractionsPanel } from './InfractionsPanel';
 import { Predictor } from './PredictorPanel';
+import { ScenarioPanel } from './ScenarioPanel';
 import { days } from './predictor';
 
 type Scope = keyof typeof edition.scopes;
 type Metric = 'all' | 'serious' | 'fatal' | 'grave_nonfatal';
 const labels: Record<Metric,string> = {all:'Todos os sinistros',serious:'Graves ou fatais',fatal:'Sinistros fatais',grave_nonfatal:'Graves não fatais'};
 const fmt=(n:number,d=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d});
-const sections=[['panorama','Panorama'],['comparacao','Delegacias'],['preditor','Preditor'],['infracoes','Infrações'],['materiais','Folders'],['fontes','Fontes']] as const;
+const sections=[['panorama','Panorama'],['comparacao','Delegacias'],['preditor','Preditor'],['cenarios','Cenários'],['infracoes','Infrações'],['materiais','Folders'],['fontes','Fontes']] as const;
 type Section = typeof sections[number][0];
 export function VetorViario(){
  const [scope,setScope]=useState<Scope>('DEL01-RS');
  const [metric,setMetric]=useState<Metric>('all');
  const [unit,setUnit]=useState<keyof typeof edition.ranking>('DEL01-RS');
  const [active,setActive]=useState<Section>('panorama');
+ const [scenarioSeed,setScenarioSeed]=useState<{area:string;date:string;slot:number;revision:number}>();
  const navigate=(id:Section)=>{setActive(id); requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'auto'}));};
  const summary=edition.scopes[scope], h=history[scope];
  const ranking=Object.entries(edition.ranking).sort((a,b)=>b[1][metric]-a[1][metric]);
@@ -37,7 +39,8 @@ export function VetorViario(){
   <section className="vv-panel" id="comparacao"><div className="vv-section-head"><div><span className="vv-kicker"><MapPin size={15}/> DEMANDA REGISTRADA</span><h2>Comparação entre delegacias do RS</h2><p>O ranking e os indicadores abaixo mudam juntos.</p></div><label className="vv-field">Delegacia de referência<select value={unit} onChange={e=>setUnit(e.target.value as keyof typeof edition.ranking)}>{Object.keys(edition.ranking).sort().map(name=><option key={name}>{name}</option>)}</select></label><label className="vv-field">Indicador<select value={metric} onChange={e=>setMetric(e.target.value as Metric)}>{(Object.keys(labels) as Metric[]).map(k=><option value={k} key={k}>{labels[k]}</option>)}</select></label></div>
   <div className="vv-kpis vv-rank-kpis"><article><small>{unit} no indicador selecionado</small><strong>{pos}ª posição</strong><small>{labels[metric]}</small></article><article><small>Participação da {unit}</small><strong>{fmt(share,1)}%</strong><small>Do total estadual deste indicador</small></article><article><small>Maior volume</small><strong>{ranking[0][0]}</strong><small>{fmt(max)} sinistros</small></article></div>
   <div className="vv-ranking" aria-label={labels[metric]}>{ranking.map(([name,v])=><div key={name} className={'vv-row'+(name===unit?' vv-row-focus':'')}><span>{1+ranking.filter(([,x])=>x[metric]>v[metric]).length}º</span><span>{name}</span><div className="vv-track"><div className={name===unit?'vv-bar vv-focus':'vv-bar'} style={{width:100*v[metric]/max+'%'}} /></div><strong>{fmt(v[metric])}</strong></div>)}</div><p className="vv-foot">Contagens de sinistros distintos, não horas trabalhadas, risco individual ou dimensionamento comprovado do efetivo.</p></section>
-  <Predictor/>
+  <Predictor onExplore={(area,date,slot)=>{setScenarioSeed(p=>({area,date,slot,revision:(p?.revision??0)+1}));navigate('cenarios');}}/>
+  <ScenarioPanel key={scenarioSeed?.revision??0} seed={scenarioSeed} onReturn={()=>navigate('preditor')}/>
   <InfractionsPanel/>
   <MaterialGallery/>
   <section className="vv-panel" id="fontes"><span className="vv-kicker"><CalendarDays size={15}/> AUDITORIA</span><h2>Fontes e rastreabilidade</h2><p>{fmt(edition.rows)} linhas da base expandida. Os dados por ocorrência foram reconciliados com as modalidades por pessoa.</p><p><a href={edition.source_url} target="_blank" rel="noreferrer">Portal oficial PRF</a> · <a href={edition.dictionary_url} target="_blank" rel="noreferrer">Dicionário oficial</a> · <a href="https://github.com/antoniomoraes85/atratora-forge/blob/main/docs/vetor-viario/fontes-2026-10.json" target="_blank" rel="noreferrer">Manifesto dos nove arquivos</a></p><details><summary>Arquivos e SHA-256</summary>{edition.files.map(f=><p key={f.name}>{f.name} — {fmt(f.rows)} linhas<br/><code>{f.sha256}</code></p>)}</details><p>Plataforma independente. Nenhum microdado publicado.</p></section>

@@ -1,3 +1,7 @@
+# Explorador de cenários — 08/12/2026
+
+- Filtros conjuntos de área, calendário, dia e janela; condições meteorológicas e causas registradas; autuações no período comum; exportação CSV; teste retrospectivo de calendário sem promover candidato.
+
 # Revisão mobile — Vetor Viário
 
 - Navegação por seção, controles maiores, leitura de janelas por dia, ranking responsivo, prévia e compartilhamento de folders, correção de margens duplicadas.

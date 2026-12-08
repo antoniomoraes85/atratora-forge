@@ -1,0 +1,9 @@
+import {describe,it,expect} from 'vitest';
+import {dateContext,summarize,scenarioData} from '../src/modules/vetor-viario/scenarios';
+describe('Explorador de cenários',()=>{
+ const all={kind:-1,day:-1,slot:-1};
+ it('reconcilia totais e denominadores',()=>{for(const [area,allCount,serious] of [['Brasil',206943,58298],['RS',13888,3084],['DEL01-RS',2789,363]] as const){const x=summarize(area,all)!;expect(x.totals.slice(0,2)).toEqual([allCount,serious]);expect(x.days).toBe(1035);expect(x.windows).toBe(4140);expect(x.totals[3]).toBeLessThanOrEqual(x.totals[1]);}expect(summarize('Brasil',all,true)?.infractions).toBe(6151426);expect(summarize('RS',all,true)?.infractions).toBe(334448);expect(summarize('DEL01-RS',all,true)).toBeNull();});
+ it('filtra dia, janela e classe sem duplicação',()=>{const special=summarize('DEL01-RS',{...all,kind:1})!;expect(special.days).toBe(42);expect(special.totals.slice(0,2)).toEqual([118,10]);expect(summarize('Brasil',{kind:1,day:2,slot:0},true)?.rate).toBeNull();const ordinary=summarize('RS',{kind:0,day:0,slot:2})!;expect(ordinary.rate).toBeCloseTo(ordinary.matchedRate!);});
+ it('reconhece datas selecionadas e adjacentes',()=>{expect(dateContext('2026-02-17')).toMatchObject({kind:1,day:1,name:'Carnaval'});expect(dateContext('2026-02-18')).toMatchObject({kind:2,day:2});expect(dateContext('2026-02-30')).toBeNull();expect(dateContext('2027-01-01')).toBeNull();});
+ it('mantém os totais mensais e tamanho do cubo',()=>{for(const [area,d] of Object.entries(scenarioData.scopes)){expect(d.cube).toHaveLength(756);expect(d.monthly.filter((_,i)=>i%3===1).reduce((a,b)=>a+b,0)).toBe(summarize(area as keyof typeof scenarioData.scopes,all)!.totals[1]);expect(d.evaluation.all.n).toBe(1216);}});
+});

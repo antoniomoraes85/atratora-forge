@@ -1,1 +1,1 @@
-# Estado recuperado — série longitudinal, simulação, interface e materiais disponíveis na branch de pesquisa. Consulte CHECKPOINT.md para execução e publicação.
+# Estado atual — laboratório longitudinal integrado (PR19, deploy aprovado). Explorador de cenários em branch feat/cenarios-preditivos, validação pendente. Consulte CHECKPOINT.md e CENARIOS.md.

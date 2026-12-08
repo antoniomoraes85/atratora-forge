@@ -8,3 +8,5 @@
 
 
 2026-12-08 • feat/cenarios-preditivos • após PR19 d4e32df: CI e deploy concluídos. Cenários: agregados dos 206.943 sinistros e 6.151.426 infrações, 3 áreas, 3 categorias de datas, dia da semana e 4 janelas. Calendário SIRC/portarias, datas selecionadas. Reconciliados totais e cobertura (1035/212 dias). Avaliação retrospectiva 2026, treino 2024–25. MAE base/calendário Brasil 3,185017/3,180677; RS 0,680701/0,679822; DEL01 0,152096/0,152508. Não promover candidato. Próxima ação: interface e testes; preservar agregados e modelo anterior.
+
+2026-12-08 • interface Cenários e testes de reconciliação, datas, filtros e amostra sem cobertura. Próxima etapa: pipeline reproduzível, CI e deploy. Preserve preditor semanal anterior.
