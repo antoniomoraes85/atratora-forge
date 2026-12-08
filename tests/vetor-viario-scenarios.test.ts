@@ -1,0 +1,10 @@
+import {describe,it,expect} from 'vitest';
+import {calendarProfile,summarize,decode,monthly} from '../src/modules/vetor-viario/scenarios';
+import data from '../src/modules/vetor-viario/data/scenarios.json';
+describe('Explorador de cenários',()=>{
+ it('reconcilia totais, janelas e marginais',()=>{for(const [area,all,serious] of [['Brasil',206943,58298],['RS',13888,3084],['DEL01-RS',2789,363]] as const){const v=summarize(area,{type:-1,day:-1,slot:-1});expect(v.all).toBe(all);expect(v.serious).toBe(serious);expect(v.windows).toBe(4140);expect(v.weather.reduce((a,b)=>a+b,0)).toBe(serious);expect(v.causes.reduce((a,b)=>a+b,0)).toBe(serious);expect(monthly[area]).toHaveLength(68);expect(decode(data.scopes[area])).toHaveLength(1820);}});
+ it('reconcilia distribuição conjunta com cada marginal',()=>{for(const area of ['Brasil','RS','DEL01-RS'] as const)for(let t=0;t<5;t++)for(let d=0;d<7;d++)for(let h=0;h<4;h++){const v=summarize(area,{type:t,day:d,slot:h});expect(v.combined.reduce((a,b)=>a+b,0)).toBe(v.serious);for(let w=0;w<5;w++)expect(v.combined.slice(w*6,w*6+6).reduce((a,b)=>a+b,0)).toBe(v.weather[w]);for(let k=0;k<6;k++)expect(v.combined.filter((_,i)=>i%6===k).reduce((a,b)=>a+b,0)).toBe(v.causes[k]);}});
+ it('classifica datas, véspera, pós-evento e datas inválidas',()=>{expect(calendarProfile('2026-12-25')).toMatchObject({day:4,type:1});expect(calendarProfile('2026-12-24')?.type).toBe(3);expect(calendarProfile('2026-12-26')?.type).toBe(4);expect(calendarProfile('2026-02-17')?.type).toBe(2);expect(calendarProfile('2026-02-30')).toBeNull();});
+ it('reconcilia infrações e sinistros no período comum, sem atribuição à DEL01',()=>{const f={type:-1,day:-1,slot:-1};expect(summarize('Brasil',f).common).toEqual({windows:848,tickets:6151426,speed:4302842,crashes:42344,serious:11764});expect(summarize('RS',f).common).toEqual({windows:848,tickets:334448,speed:232972,crashes:2674,serious:607});expect(summarize('DEL01-RS',f).common).toBeNull();});
+ it('não confunde ausência de janelas com zero eventos',()=>{expect(summarize('RS',{type:2,day:2,slot:0}).windows).toBe(0);});
+});
