@@ -1,0 +1,1514 @@
+{
+  "period": "2026-01-01 a 2026-07-31",
+  "source_status": "Arquivos fornecidos pelo usuário; hashes locais conferidos, equivalência com download oficial ainda pendente.",
+  "months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07"
+  ],
+  "scopes": {
+    "Brasil": {
+      "infractions": 6151426,
+      "speed": 4302842,
+      "crashes": 42344,
+      "serious": 11764,
+      "monthly": [
+        976833,
+        906663,
+        844162,
+        952848,
+        897839,
+        787960,
+        785121
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 3687845
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 568697
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 164350
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 122024
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 82035
+        }
+      ]
+    },
+    "AC": {
+      "infractions": 7900,
+      "speed": 635,
+      "crashes": 180,
+      "serious": 49,
+      "monthly": [
+        1456,
+        1398,
+        914,
+        899,
+        1160,
+        1130,
+        943
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 784
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 432
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 418
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 398
+        },
+        {
+          "code": "77220",
+          "description": "Luz baixa diurna obrigatória não acesa",
+          "count": 377
+        }
+      ]
+    },
+    "AL": {
+      "infractions": 27008,
+      "speed": 4679,
+      "crashes": 363,
+      "serious": 158,
+      "monthly": [
+        3673,
+        3779,
+        4098,
+        3887,
+        4128,
+        3946,
+        3497
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 4043
+        },
+        {
+          "code": "66700",
+          "description": "Iluminação ou sinalização alterada",
+          "count": 3410
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 1667
+        },
+        {
+          "code": "77220",
+          "description": "Luz baixa diurna obrigatória não acesa",
+          "count": 1602
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 1420
+        }
+      ]
+    },
+    "AP": {
+      "infractions": 9477,
+      "speed": 784,
+      "crashes": 84,
+      "serious": 25,
+      "monthly": [
+        1037,
+        1381,
+        1013,
+        1884,
+        1488,
+        1341,
+        1333
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 1278
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 1003
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 656
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 601
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 501
+        }
+      ]
+    },
+    "AM": {
+      "infractions": 11648,
+      "speed": 612,
+      "crashes": 92,
+      "serious": 39,
+      "monthly": [
+        1629,
+        1694,
+        1861,
+        1890,
+        1564,
+        1552,
+        1458
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 1292
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 1016
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 903
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 582
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 573
+        }
+      ]
+    },
+    "BA": {
+      "infractions": 143358,
+      "speed": 16527,
+      "crashes": 2476,
+      "serious": 914,
+      "monthly": [
+        18554,
+        23649,
+        18405,
+        21666,
+        18874,
+        23489,
+        18721
+      ],
+      "top": [
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 16463
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 13003
+        },
+        {
+          "code": "66700",
+          "description": "Iluminação ou sinalização alterada",
+          "count": 8153
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 7505
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 6042
+        }
+      ]
+    },
+    "CE": {
+      "infractions": 60096,
+      "speed": 16604,
+      "crashes": 658,
+      "serious": 260,
+      "monthly": [
+        8397,
+        9917,
+        9527,
+        8907,
+        8384,
+        8209,
+        6755
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 11513
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 4580
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 4489
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 3272
+        },
+        {
+          "code": "66450",
+          "description": "Equipamento obrigatório em desacordo",
+          "count": 3138
+        }
+      ]
+    },
+    "DF": {
+      "infractions": 68537,
+      "speed": 43005,
+      "crashes": 610,
+      "serious": 119,
+      "monthly": [
+        9906,
+        10665,
+        11811,
+        11501,
+        9595,
+        7254,
+        7805
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 38515
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 5096
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 4219
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 1553
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 1530
+        }
+      ]
+    },
+    "ES": {
+      "infractions": 238279,
+      "speed": 201908,
+      "crashes": 1368,
+      "serious": 417,
+      "monthly": [
+        41353,
+        38011,
+        35735,
+        33820,
+        31976,
+        28300,
+        29084
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 149406
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 43030
+        },
+        {
+          "code": "74710",
+          "description": "Excesso de velocidade acima de 50%",
+          "count": 9472
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 4352
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 3935
+        }
+      ]
+    },
+    "GO": {
+      "infractions": 349980,
+      "speed": 245417,
+      "crashes": 1994,
+      "serious": 579,
+      "monthly": [
+        51763,
+        52326,
+        44863,
+        49961,
+        51090,
+        45986,
+        53991
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 193969
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 45927
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 10235
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 9629
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 5722
+        }
+      ]
+    },
+    "MA": {
+      "infractions": 91423,
+      "speed": 9490,
+      "crashes": 778,
+      "serious": 332,
+      "monthly": [
+        13025,
+        12723,
+        13121,
+        12514,
+        13503,
+        14024,
+        12513
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 14463
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 6401
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 6237
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 6216
+        },
+        {
+          "code": "70481",
+          "description": "Passageiro de motocicleta sem capacete",
+          "count": 4289
+        }
+      ]
+    },
+    "MT": {
+      "infractions": 302594,
+      "speed": 210573,
+      "crashes": 1527,
+      "serious": 437,
+      "monthly": [
+        46534,
+        37487,
+        40463,
+        41166,
+        46600,
+        44370,
+        45974
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 164215
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 40262
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 6648
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 6541
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 6282
+        }
+      ]
+    },
+    "MS": {
+      "infractions": 121905,
+      "speed": 64727,
+      "crashes": 956,
+      "serious": 272,
+      "monthly": [
+        19896,
+        17067,
+        15620,
+        16575,
+        17709,
+        18086,
+        16952
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 50721
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 12828
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 5644
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 4228
+        },
+        {
+          "code": "66450",
+          "description": "Equipamento obrigatório em desacordo",
+          "count": 3970
+        }
+      ]
+    },
+    "MG": {
+      "infractions": 742097,
+      "speed": 574113,
+      "crashes": 5453,
+      "serious": 1540,
+      "monthly": [
+        76351,
+        82394,
+        76659,
+        163421,
+        159725,
+        104487,
+        79060
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 492899
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 78235
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 14306
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 13035
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 12201
+        }
+      ]
+    },
+    "PA": {
+      "infractions": 68184,
+      "speed": 11479,
+      "crashes": 677,
+      "serious": 226,
+      "monthly": [
+        9657,
+        12200,
+        10378,
+        10837,
+        7852,
+        7878,
+        9382
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 8479
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 4346
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 3964
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 3386
+        },
+        {
+          "code": "70301",
+          "description": "Condutor de motocicleta sem capacete",
+          "count": 2822
+        }
+      ]
+    },
+    "PB": {
+      "infractions": 71360,
+      "speed": 15941,
+      "crashes": 1028,
+      "serious": 354,
+      "monthly": [
+        10319,
+        12094,
+        10652,
+        9796,
+        9310,
+        10646,
+        8543
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 13779
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 4761
+        },
+        {
+          "code": "58197",
+          "description": "Transitar pelo acostamento",
+          "count": 3112
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 2857
+        },
+        {
+          "code": "66700",
+          "description": "Iluminação ou sinalização alterada",
+          "count": 2843
+        }
+      ]
+    },
+    "PR": {
+      "infractions": 524082,
+      "speed": 383356,
+      "crashes": 4594,
+      "serious": 1132,
+      "monthly": [
+        73244,
+        86609,
+        71418,
+        84435,
+        71127,
+        66131,
+        71118
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 321921
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 55876
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 11498
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 8187
+        },
+        {
+          "code": "66450",
+          "description": "Equipamento obrigatório em desacordo",
+          "count": 7933
+        }
+      ]
+    },
+    "PE": {
+      "infractions": 101811,
+      "speed": 10264,
+      "crashes": 1883,
+      "serious": 699,
+      "monthly": [
+        17594,
+        16045,
+        13358,
+        13896,
+        12721,
+        15134,
+        13063
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 8641
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 7787
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 4708
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 4517
+        },
+        {
+          "code": "58197",
+          "description": "Transitar pelo acostamento",
+          "count": 4013
+        }
+      ]
+    },
+    "PI": {
+      "infractions": 52650,
+      "speed": 3394,
+      "crashes": 844,
+      "serious": 335,
+      "monthly": [
+        7073,
+        8549,
+        6740,
+        7160,
+        7577,
+        8375,
+        7176
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 5792
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 3664
+        },
+        {
+          "code": "70301",
+          "description": "Condutor de motocicleta sem capacete",
+          "count": 3113
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 3085
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 2630
+        }
+      ]
+    },
+    "RJ": {
+      "infractions": 1027494,
+      "speed": 854998,
+      "crashes": 3789,
+      "serious": 761,
+      "monthly": [
+        190630,
+        152008,
+        142724,
+        153721,
+        141484,
+        121933,
+        124994
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 747083
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 102916
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 24961
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 10558
+        },
+        {
+          "code": "58197",
+          "description": "Transitar pelo acostamento",
+          "count": 7944
+        }
+      ]
+    },
+    "RN": {
+      "infractions": 65077,
+      "speed": 14754,
+      "crashes": 840,
+      "serious": 242,
+      "monthly": [
+        9187,
+        9309,
+        10406,
+        9929,
+        7067,
+        10193,
+        8986
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 10700
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 5226
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 3777
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 3773
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 3215
+        }
+      ]
+    },
+    "RS": {
+      "infractions": 334448,
+      "speed": 232972,
+      "crashes": 2674,
+      "serious": 607,
+      "monthly": [
+        61651,
+        58470,
+        55927,
+        46681,
+        43738,
+        36056,
+        31925
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 210887
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 21400
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 13931
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 8020
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 5705
+        }
+      ]
+    },
+    "RO": {
+      "infractions": 49156,
+      "speed": 4040,
+      "crashes": 1117,
+      "serious": 284,
+      "monthly": [
+        7304,
+        7087,
+        6899,
+        7052,
+        7292,
+        7061,
+        6461
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 4014
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 3111
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 2890
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 2731
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 2593
+        }
+      ]
+    },
+    "RR": {
+      "infractions": 13476,
+      "speed": 1469,
+      "crashes": 62,
+      "serious": 20,
+      "monthly": [
+        1744,
+        1846,
+        2200,
+        1805,
+        1659,
+        1799,
+        2423
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 1575
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 1198
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 948
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 681
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 679
+        }
+      ]
+    },
+    "SC": {
+      "infractions": 993502,
+      "speed": 866418,
+      "crashes": 4903,
+      "serious": 1241,
+      "monthly": [
+        175867,
+        156704,
+        147379,
+        140963,
+        133879,
+        116313,
+        122397
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 769249
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 92850
+        },
+        {
+          "code": "57030",
+          "description": "Não conservar veículo na faixa regulamentada",
+          "count": 8294
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 8116
+        },
+        {
+          "code": "58000",
+          "description": "Não guardar distância de segurança",
+          "count": 7494
+        }
+      ]
+    },
+    "SP": {
+      "infractions": 596129,
+      "speed": 491916,
+      "crashes": 2584,
+      "serious": 455,
+      "monthly": [
+        107709,
+        81820,
+        81004,
+        87623,
+        76637,
+        71706,
+        89630
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 445403
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 44106
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 5297
+        },
+        {
+          "code": "58197",
+          "description": "Transitar pelo acostamento",
+          "count": 5138
+        },
+        {
+          "code": "66700",
+          "description": "Iluminação ou sinalização alterada",
+          "count": 4598
+        }
+      ]
+    },
+    "SE": {
+      "infractions": 22598,
+      "speed": 1632,
+      "crashes": 340,
+      "serious": 95,
+      "monthly": [
+        2933,
+        3481,
+        2970,
+        3036,
+        2875,
+        4250,
+        3053
+      ],
+      "top": [
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 1931
+        },
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 1536
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 1303
+        },
+        {
+          "code": "66450",
+          "description": "Equipamento obrigatório em desacordo",
+          "count": 1126
+        },
+        {
+          "code": "75600",
+          "description": "Transporte em desacordo com art. 67-C do CTB",
+          "count": 1004
+        }
+      ]
+    },
+    "TO": {
+      "infractions": 57157,
+      "speed": 21135,
+      "crashes": 470,
+      "serious": 172,
+      "monthly": [
+        8347,
+        7950,
+        8017,
+        7823,
+        8825,
+        8311,
+        7884
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 17017
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 3669
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 3595
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 3204
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 2869
+        }
+      ]
+    },
+    "Norte": {
+      "infractions": 216998,
+      "speed": 40154,
+      "crashes": 2682,
+      "serious": 815,
+      "monthly": [
+        31174,
+        33556,
+        31282,
+        32190,
+        29840,
+        29072,
+        29884
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 31331
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 16502
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 12068
+        },
+        {
+          "code": "67261",
+          "description": "Veículo em mau estado de conservação",
+          "count": 10715
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 10240
+        }
+      ]
+    },
+    "Nordeste": {
+      "infractions": 635381,
+      "speed": 93285,
+      "crashes": 9210,
+      "serious": 3389,
+      "monthly": [
+        90755,
+        99546,
+        89277,
+        90791,
+        84439,
+        98266,
+        82307
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 72246
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 53374
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 40087
+        },
+        {
+          "code": "50100",
+          "description": "Dirigir sem CNH, PPD ou ACC",
+          "count": 32043
+        },
+        {
+          "code": "66700",
+          "description": "Iluminação ou sinalização alterada",
+          "count": 27673
+        }
+      ]
+    },
+    "Centro-Oeste": {
+      "infractions": 843016,
+      "speed": 563722,
+      "crashes": 5087,
+      "serious": 1407,
+      "monthly": [
+        128099,
+        117545,
+        112757,
+        119203,
+        124994,
+        115696,
+        124722
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 447420
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 103236
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 24302
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 21836
+        },
+        {
+          "code": "58350",
+          "description": "Desobediência a ordens da autoridade ou agente",
+          "count": 18151
+        }
+      ]
+    },
+    "Sudeste": {
+      "infractions": 2603999,
+      "speed": 2122935,
+      "crashes": 13194,
+      "serious": 3173,
+      "monthly": [
+        416043,
+        354233,
+        336122,
+        438585,
+        409822,
+        326426,
+        322768
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 1834791
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 268287
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 45972
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 30055
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 25312
+        }
+      ]
+    },
+    "Sul": {
+      "infractions": 1852032,
+      "speed": 1482746,
+      "crashes": 12171,
+      "serious": 2980,
+      "monthly": [
+        310762,
+        301783,
+        274724,
+        272079,
+        248744,
+        218500,
+        225440
+      ],
+      "top": [
+        {
+          "code": "74550",
+          "description": "Excesso de velocidade até 20%",
+          "count": 1302057
+        },
+        {
+          "code": "74630",
+          "description": "Excesso de velocidade de mais de 20% até 50%",
+          "count": 170126
+        },
+        {
+          "code": "51851",
+          "description": "Condutor sem cinto de segurança",
+          "count": 26156
+        },
+        {
+          "code": "65992",
+          "description": "Veículo não devidamente licenciado",
+          "count": 24200
+        },
+        {
+          "code": "59670",
+          "description": "Ultrapassagem em linha contínua amarela",
+          "count": 22721
+        }
+      ]
+    }
+  },
+  "audit": [
+    {
+      "file": "infraçoes2026_01.csv",
+      "sha256": "74d5e08e6c03d0687d580f27384876a6c2afa5d14326dc41377a48ae95371c74",
+      "rows": 976833,
+      "quantity": 976833,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 31
+    },
+    {
+      "file": "infraçoes2026_02.csv",
+      "sha256": "80e41e86686ca3a257dad942ac043a627e936bc9f621736a3ab292a03bb1311f",
+      "rows": 906663,
+      "quantity": 906663,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 28
+    },
+    {
+      "file": "infraçoes2026_03.csv",
+      "sha256": "d3c069e2ae98d49f68a466536442647d74c4e41deb308fa310e4d8d25fb12749",
+      "rows": 844162,
+      "quantity": 844162,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 31
+    },
+    {
+      "file": "infraçoes2026_04.csv",
+      "sha256": "04294dc16bcead8fb0927e394bbdcb86c0e5cf48a9b9d34e5c8959b3154e0b47",
+      "rows": 952848,
+      "quantity": 952848,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 30
+    },
+    {
+      "file": "infraçoes2026_05.csv",
+      "sha256": "54451be03ad3fc942b427ed86c7a5d9a8a512e9a88f0e92afc2b86cab77d5993",
+      "rows": 897839,
+      "quantity": 897839,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 31
+    },
+    {
+      "file": "infraçoes2026_06.csv",
+      "sha256": "f8ac7cab85eea621051555abcbd8c091969c57ccee7d72e552c4bc8077824653",
+      "rows": 787960,
+      "quantity": 787960,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 30
+    },
+    {
+      "file": "infraçoes2026_07.csv",
+      "sha256": "c0763f9507bee1c76456065052afe1d04723abf962c3953d3ca154ece85d8357",
+      "rows": 785121,
+      "quantity": 785121,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_uf": 0,
+      "days": 31
+    }
+  ],
+  "duplicate_hashes": 0,
+  "correlation": {
+    "infractions": 0.8998778998778999,
+    "speed": 0.782051282051282
+  },
+  "experiment": {
+    "grain": "UF × semana completa",
+    "train": 432,
+    "validation": 108,
+    "test": 216,
+    "test_events": 3225,
+    "baseline": {
+      "mae": 2.8785086385975576,
+      "deviance": 1.1515752911472588
+    },
+    "models": {
+      "history": {
+        "alpha": 0.1,
+        "validation": {
+          "mae": 2.977920961907514,
+          "deviance": 1.424566611627276
+        },
+        "test": {
+          "mae": 2.9241301610717407,
+          "deviance": 1.2001325599310675
+        }
+      },
+      "history_plus_infractions": {
+        "alpha": 0.1,
+        "validation": {
+          "mae": 2.9128131360415748,
+          "deviance": 1.400858883582251
+        },
+        "test": {
+          "mae": 2.9447566307784445,
+          "deviance": 1.1890515269323916
+        }
+      }
+    },
+    "availability": "Datas de publicação por registro não disponíveis: experimento retrospectivo, não comprova desempenho em tempo real."
+  }
+}

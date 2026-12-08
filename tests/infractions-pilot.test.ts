@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import d from '../src/modules/vetor-viario/data/infractions-pilot.json';
+describe('Edição piloto de infrações',()=>{it('reconcilia UF, meses e totais',()=>{const states=Object.entries(d.scopes).filter(([k])=>k.length===2).map(([,v])=>v);expect(states.length).toBe(27);for(const k of ['infractions','speed','crashes','serious'] as const){expect(states.reduce((s,v)=>s+v[k],0)).toBe(d.scopes.Brasil[k]);}for(const v of Object.values(d.scopes))expect(v.monthly.reduce((s,n)=>s+n,0)).toBe(v.infractions);expect(d.audit.reduce((s,a)=>s+a.quantity,0)).toBe(d.scopes.Brasil.infractions);});it('não promove modelo inferior',()=>expect(d.experiment.models.history_plus_infractions.test.mae).toBeGreaterThan(d.experiment.baseline.mae));});
