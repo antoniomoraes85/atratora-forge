@@ -10,7 +10,7 @@ type Scope = keyof typeof edition.scopes;
 type Metric = 'all' | 'serious' | 'fatal' | 'grave_nonfatal';
 const labels: Record<Metric,string> = {all:'Todos os sinistros',serious:'Graves ou fatais',fatal:'Sinistros fatais',grave_nonfatal:'Graves não fatais'};
 const fmt=(n:number,d=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d});
-const materials=[{file:'ranking',name:'Demanda de atendimento no RS',desc:'Ranking das 13 delegacias e participação da DEL01-RS.'},{file:'folder-feed',name:'Panorama Brasil • RS • DEL01',desc:'Sinistros, gravidade e vítimas em perspectiva.'},{file:'folder-story',name:'Quando os sinistros acontecem?',desc:'Mapas de calor comparativos e leitura preventiva.'}];
+const materials=[{file:'ranking',name:'Demanda de atendimento no RS',desc:'Ranking das 13 delegacias e participação da DEL01-RS.'},{file:'folder-feed',name:'Panorama Brasil • RS • DEL01',desc:'Sinistros, gravidade e vítimas em perspectiva.'},{file:'folder-story',name:'Quando os sinistros acontecem?',desc:'Mapas de calor comparativos e leitura preventiva.'},{file:'causas',name:'Causas registradas na DEL01',desc:'Cinco causas mais frequentes em sinistros graves ou fatais.'},{file:'preditor',name:'Como interpretar o preditor',desc:'Exemplo experimental e desempenho no teste temporal.'}];
 const asset=(f:string)=>import.meta.env.BASE_URL+'vetor-viario/2026-10/'+f;
 export function VetorViario(){
  const [scope,setScope]=useState<Scope>('DEL01-RS');

@@ -1,3 +1,9 @@
+# Vetor Viário — apresentação premium
+
+- Banner de alto contraste, leitura intuitiva por 100 janelas, heatmap clicável, histórico e causas, ranking sincronizado e galeria de divulgação com SVG/PNG.
+- Ícones 3D realistas e leves nos cards da plataforma.
+- Gerador de cinco peças baseado nos agregados; modelo científico preservado.
+
 # Rodada 2 — Preditor experimental e ícones funcionais
 
 - Coeficientes estimados e testados temporalmente sobre datatran 2024–2026, interface local, mapa semanal, métricas e testes unitários.

@@ -23,7 +23,7 @@ export const Features = () => (
         <div>
           <span className="vf-portal-kicker">CAPACIDADES E EVOLUÇÃO</span>
           <h2 id="vf-feature-section-title">O que cada módulo faz</h2>
-          <p>Ícones técnicos identificam as funções; não representam telas ou operações já implementadas.</p>
+          <p>Ícones 3D identificam as funções; não representam telas ou operações já implementadas.</p>
         </div>
         <span className="vf-portal-count">3 ferramentas disponíveis</span>
       </div>
