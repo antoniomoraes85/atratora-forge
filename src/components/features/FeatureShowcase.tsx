@@ -48,10 +48,8 @@ const FEATURE_VIEWS: FeatureView[] = [
   },
 ];
 
-const spriteIndex: Record<FeatureView['icon'],number>={dynamics:0,croqui:1,viario:2,evidence:3,reports:4,mobile:5,map:6};
 function FeatureIcon({kind}:{kind:FeatureView['icon']}) {
- const i=spriteIndex[kind];
- return <span aria-hidden="true" className="vf-real-icon" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'feature-icons/realistic.webp)',backgroundPosition:(i%4)*100/3+'% '+Math.floor(i/4)*100+'%'}}/>;
+ return <img className="vf-technical-icon" src={import.meta.env.BASE_URL+'feature-icons/technical/'+kind+'.svg'} alt="" aria-hidden="true" width={300} height={180} decoding="async" />;
 }
 interface FeatureShowcaseProps {
   limit?: number;
