@@ -1,3 +1,7 @@
+# Explorador de cenários — dezembro de 2026
+
+- Consultas por data equivalente, calendário, dia e horário; marginais meteorológicas e causas; comparação de infrações e sinistros no período comum; série mensal e avaliação retrospectiva do calendário. Preditor anterior preservado.
+
 # Revisão mobile — Vetor Viário
 
 - Navegação por seção, controles maiores, leitura de janelas por dia, ranking responsivo, prévia e compartilhamento de folders, correção de margens duplicadas.
