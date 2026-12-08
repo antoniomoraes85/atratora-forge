@@ -39,6 +39,10 @@ def run(raw,out):
     rs=a[a.uf.eq('RS')]
     scopes={'Brasil':a,'RS':rs,**{k:v for k,v in rs.groupby('delegacia') if str(k).startswith('DEL')}}
     result={'schema_version':1,'cutoff':cutoff,'start':'2024-01-01','target':'Sinistros com mortos > 0 ou feridos_graves > 0','method':'Média regularizada por dia da semana e janela de 6h; treino 2024, ajuste 2025, teste 2026, reajuste final.','sources':sources,'source_status':'Arquivos fornecidos; equivalência com downloads oficiais pendente.','models':{}}
+    manifest = Path(__file__).resolve().parents[2] / 'docs/vetor-viario/fontes-2026-10.json'
+    verified = {row['file']: row['official_sha256'] for row in json.loads(manifest.read_text(encoding='utf-8'))['files']}
+    if all(verified.get(row['name']) == row['sha256'] for row in sources):
+        result['source_status'] = 'Os três CSVs datatran coincidem por SHA-256 com os downloads oficiais da PRF.'
     for name,d in scopes.items():
         tr=panel(d,'2024-01-01','2024-12-31'); va=panel(d,'2025-01-01','2025-12-31')
         tv=pd.concat([tr,va]); te=panel(d,'2026-01-01',cutoff)

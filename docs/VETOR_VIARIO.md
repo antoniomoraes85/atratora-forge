@@ -29,3 +29,25 @@ O modelo está implementado como função local TypeScript com 28 coeficientes p
 
 ## Diretriz visual permanente
 Cards de funcionalidades na home e em /features usam símbolos vetoriais simples e semanticamente associados à função, sem fotografias genéricas de colisões, cenas fictícias ou imagens decorativas. Ícones grafite/bronze, legíveis no celular. Preserve o hero e a marca ATRATOR e os guias técnicos existentes. A divulgação estatística continua usando gráficos baseados em dados reais e folders, com fontes e período.
+
+## Auditoria de 7 de dezembro de 2026
+
+Os nove CSVs locais coincidiram byte a byte (SHA-256) com os CSVs descompactados a partir dos links ativos do catálogo da PRF. O [manifesto da edição](vetor-viario/fontes-2026-10.json) registra os dois hashes, o instante da coleta e os links por modalidade. A cobertura vai de 01/01/2024 a 31/10/2026.
+
+A [reconciliação por identificador](vetor-viario/reconciliacao-2026-10.json) confrontou cada modalidade por pessoa com datatran. Os conjuntos de IDs e o indicador grave ou fatal coincidiram nos três anos. O ETL reproduziu os totais por área e o ranking da edição. Campos vazios em linhas expandidas por causa persistem. A concordância do indicador positivo não resolve o estado físico dos 38.297 sinistros de gravidade potencialmente indeterminada.
+
+### Experimento por BR e quilometragem
+
+O experimento offline agrupou ocorrências do RS pela BR e por intervalos de 50 km, com limite inferior inclusivo. Entraram os 30 trechos com pelo menos 50 ocorrências de qualquer gravidade em 2024. O painel inclui quatro janelas diárias por trecho e assume cobertura contínua. Não há medida de exposição. Cada trecho tem um perfil semanal regularizado. Os fatores adicionais de trimestre e feriado nacional foram ajustados sobre as contagens esperadas. O calendário vem das portarias MGI [de 2024](https://bibliotecadigital.dth.api.gov.br/handle/123456789/531019), [de 2025](https://www.gov.br/previc/pt-br/acesso-a-informacao-1/institucional/normas/portarias-1/2025/portaria-mgi-no-9-783-de-27-de-dezembro-de-2024.pdf) e [de 2026](https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0026440285-ALPDF%2F2025). Pontos facultativos e feriados locais ficam fora desta rodada.
+
+Em 2025, a deviance média do perfil semanal foi 0,120028. As três regularizações com fatores de calendário tiveram deviance maior. A seleção manteve o perfil semanal e o teste temporal de 2026 abrangeu 36.480 janelas e 451 eventos graves ou fatais. O MAE foi 0,026857 por trecho e janela. O baixo valor inclui muitas janelas vazias. O painel público da branch mantém o baseline por área. A transferência para trechos novos e a cobertura de tráfego e meteorologia continuam em pesquisa. [Métricas de validação e teste](vetor-viario/segmentos-2026-10.json).
+
+### Atualização local da edição de pesquisa
+
+Com Python 3.12 e as dependências de `analytics/vetor-viario/requirements.txt`, executar da raiz, dando um nome novo ao destino:
+
+```shell
+python analytics/vetor-viario/refresh.py --local ACIDENTES --dest analytics/vetor-viario/outputs/revisao-01
+```
+
+A rotina baixa as nove bases do protocolo 2024–2026, compara os hashes locais, reconcilia ocorrências, treina os modelos e prepara tabelas, boletim e peças em SVG, PNG e PDF. Cada execução preserva as edições anteriores. O destino contém os microdados e fica fora do Git. Revisar o manifesto, divergências, cobertura e resultados antes de promover qualquer edição. Novos anos exigem revisão do recorte temporal e do calendário.

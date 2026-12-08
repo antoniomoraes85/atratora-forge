@@ -3,7 +3,7 @@
   "period_start": "2024-01-01",
   "period_end": "2026-10-31",
   "status": "preliminar",
-  "provenance": "Arquivos fornecidos ao projeto; portal oficial de referência localizado, equivalência dos hashes com os downloads oficiais ainda não verificada.",
+  "provenance": "Os três CSVs por pessoa com todas as causas e tipos coincidem por SHA-256 com os downloads oficiais da PRF.",
   "source_url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf",
   "dictionary_url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dicionario-acidentes",
   "rows": 1697037,

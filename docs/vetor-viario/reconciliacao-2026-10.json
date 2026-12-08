@@ -1,0 +1,56 @@
+{
+  "2024": {
+    "acidentes2024.csv": {
+      "rows": 196448,
+      "occurrences": 73202,
+      "missing_counts": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    },
+    "acidentes2024_todas_causas_tipos.csv": {
+      "rows": 603839,
+      "occurrences": 73202,
+      "missing_counts": 57713,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    }
+  },
+  "2025": {
+    "acidentes2025.csv": {
+      "rows": 194629,
+      "occurrences": 72529,
+      "missing_counts": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    },
+    "acidentes2025_todas_causas_tipos.csv": {
+      "rows": 584010,
+      "occurrences": 72529,
+      "missing_counts": 56801,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    }
+  },
+  "2026": {
+    "acidentes2026.csv": {
+      "rows": 165677,
+      "occurrences": 61212,
+      "missing_counts": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    },
+    "acidentes2026_todas_causas_tipos.csv": {
+      "rows": 509188,
+      "occurrences": 61212,
+      "missing_counts": 49420,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "serious_mismatches": 0
+    }
+  }
+}
