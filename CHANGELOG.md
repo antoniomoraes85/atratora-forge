@@ -89,3 +89,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Ferramenta *Conversor .CROQUI* com integração Fabric.js (adaptador de interface local).
 - Sistema de testes unitários (Vitest) validando estrutura do serializador JSON.
 - Documentação central da arquitetura.
+
+## Pesquisa longitudinal de infrações e sinistros
+
+Conferência dos 31 CSVs com a PRF, série mensal por UF, comparação temporal e espacial de modelos, simulação educativa e folders Brasil/RS. A edição registra a lacuna de junho de 2024 e a diferença de 89 registros para o Anuário de 2025.
+
+Coleção de dez temas em 4:5 e 9:16, simulação em três sementes, XGBoost, calibração de contagens e perfis anuais por UF.

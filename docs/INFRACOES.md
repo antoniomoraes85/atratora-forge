@@ -8,3 +8,28 @@ Próximo: executar pipeline completo em ACIDENTES/ajustados_2024–2026, conferi
 
 ## Reprodução
 `python analytics/vetor-viario/infractions_pilot.py --root ACIDENTES --dest analytics/vetor-viario/outputs/infracoes-piloto.json` (destino novo). Os CSVs mensais podem estar em subpastas. O script exige os sete meses completos e os datatran 2024–2026 na raiz informada, usa leitura em chunks, rejeita conflitos de arquivo/IDs/UF/datas, gera somente agregados. A edição da interface tem descrições abreviadas editorialmente; os códigos e valores são os mesmos. Não substituir automaticamente o JSON público sem revisar o manifesto oficial e os resultados. Dependências em requirements.txt. A rotina de infrações é separada da refresh.py de sinistros até validação completa dos novos anos.
+
+## Laboratório longitudinal • dezembro de 2026
+
+O catálogo PRF foi consultado e os três ZIPs foram baixados independentemente. Os 31 CSVs locais coincidiram por SHA-256 com os 31 membros CSV oficiais. O manifesto está em `public/vetor-viario/pesquisa/fontes.json`. Junho de 2024 também está ausente no ZIP consultado. Dezembro de 2024 vem em duas partes distintas. Um registro com estrutura inválida foi contabilizado entre as rejeições. O Anuário 2025 Rev01, tabela “Infrações registradas pela PRF, 2007 a 2025”, apresenta 10.204.563 para 2025, 89 acima dos CSVs. A causa dessa diferença permanece desconhecida. O dicionário de setembro de 2016 descreve UF, BR, km, município e enquadramento. Datas dos CSVs atuais estão em ISO.
+
+A leitura sequencial com PyArrow e conversão por lote com DuckDB produz Parquet local por ano e arquivo identificado pelo SHA-256. Num ensaio de projeção de uma coluna em janeiro de 2024, pandas em chunks leu 632.663 linhas em 1,31 s, Arrow em 0,44 s (uma medição por leitor, cache não controlado). A taxonomia v1 exige código, referência ao artigo e descrição compatíveis. Cerca de 5,1 milhões permanecem sem classe. O resumo local por município usa UF e nome normalizado; BR e intervalos de 50 km são aproximações geográficas. A identificação de segmentos homogêneos exige cadastro oficial vigente. A ligação por local e período não implica ligação individual. O identificador derivado de cada auto permanece exclusivamente no Parquet privado.
+
+### Reprodução
+
+Na raiz, com o ambiente Python das dependências de analytics/vetor-viario, execute os scripts desse diretório na ordem abaixo. Nos comandos, W significa analytics/vetor-viario/outputs/warehouse, R significa analytics/vetor-viario/outputs/research e P significa public/vetor-viario/pesquisa; substitua pelas pastas correspondentes.
+
+1. `warehouse.py --root ACIDENTES --out W`
+2. `verify_tickets.py --manifest W/manifest.json --out P/fontes.json`
+3. `research.py --root ACIDENTES --warehouse W --dest R`
+4. `geography.py --root ACIDENTES --warehouse W --dest R`
+5. `research_materials.py --source R/research.json --assets P --summary src/modules/vetor-viario/data/research-summary.json`
+6. `prevention_sim.py --out P/simulacao.json`
+
+O experimento prevê contagens por UF e semana completa com treino expansivo e três janelas iniciadas em 07/04/2025, 06/10/2025 e 02/03/2026. Os modelos A–D combinam histórico (última semana e média móvel anterior de oito semanas), infrações defasadas e harmônicos anuais. A comparação espacial repete cada janela retirando os três estados do Sul do ajuste. As referências estaduais e sazonais recorrem à média nacional do treino onde falta histórico da UF no ajuste. A média móvel usa o histórico prévio local e permite comparação espacial mais exigente. O CSV traz MAE, RMSE, deviance e intervalo exploratório do MAE por reamostragem circular de blocos de três semanas (400 réplicas, não é um intervalo de previsão individual). A importância da floresta é por redução de impureza e depende da correlação entre variáveis. Dispersão da binomial negativa fixada em 1. Não houve busca de hiperparâmetros. Não foram calculadas métricas de classificação para contagens.
+
+Nenhum período foi declarado teste final independente. Junho e julho de 2026 já fizeram parte do piloto. A avaliação prospectiva requer congelar o protocolo e registrar uma edição disponível depois de julho, com datas reais de publicação. A ablação E aguarda série de exposição/clima com correspondência geográfica e disponibilidade anterior à previsão. Nenhuma associação observada identifica efeito de fiscalização ou de campanha.
+
+Na simulação, há dois estados agregados sintéticos, horizonte de oito semanas e orçamento de três intervenções educativas. A transição depende do estado e de um efeito hipotético (0, 0,1 ou 0,2), com custo adicional por ação. MPC usa horizonte móvel de três semanas; Q-learning treina no cenário 0,2 e a política híbrida exige concordância. A avaliação usa mil trajetórias pareadas por cenário. Os custos representam unidades arbitrárias. Não há conexão operacional.
+
+Os resultados, folders e boletim estão em `public/vetor-viario/pesquisa/`. A análise de clusters e PCA é descritiva sobre quatro contagens médias por UF em escala logarítmica padronizada. Clusters e pontos atípicos dependem da escala e dos parâmetros. Não representam previsão nem diagnóstico de conduta regional.
