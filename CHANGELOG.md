@@ -1,3 +1,8 @@
+# Vitrine técnica — revisão dos ícones
+
+- Substitui miniaturas raster por sete ilustrações técnicas SVG individuais, maiores e com nitidez independente de resolução.
+- Preserva rotas, estado das ferramentas e modelo científico.
+
 # Vetor Viário — apresentação premium
 
 - Banner de alto contraste, leitura intuitiva por 100 janelas, heatmap clicável, histórico e causas, ranking sincronizado e galeria de divulgação com SVG/PNG.
