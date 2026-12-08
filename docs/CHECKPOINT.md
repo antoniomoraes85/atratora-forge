@@ -7,3 +7,5 @@
 2026-12-08T08:48:22.2260593-03:00 • etapa baseada em ead8032: profile_queries.py gerou parquet UF/dia/hora privado, perfis-uf.csv e calibracao-contagens.csv públicos. unittest passou (6); interface verificada em 320/360/390/430/768/1440 px. Próxima ação: CI, integrar PR 19, acompanhar Pages e validar site. Commit identificado por git log --grep=validacao:paineis.
 
 2026-12-08 • feat/explorador-cenarios • base d4e32df. Reprocessados três datatran e sete CSVs 2026; agregados reconciliados. Explorador com calendário, janelas, marginais clima/causa, período comum e avaliação retrospectiva. Próximo: validação CI, deploy; reproduzir via scenarios.py após inclusão, expandir cobertura e clima externo. Nenhum candidato promovido.
+
+2026-12-08 • PR 20 • incluído gerador scenarios.py, documentação de reprodução e teste de integridade. Próximo: CI e smoke visual, conferir se a reprodução byte a byte dos agregados coincide na próxima execução local.
