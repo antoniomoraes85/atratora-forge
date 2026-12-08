@@ -18,7 +18,7 @@ def cost(next_state, action):
     return 1 + 4*next_state + .2*action
 
 
-def experiment(effect):
+def experiment(effect, train_seed=982, evaluation_seed=42):
     @lru_cache(None)
     def mpc(state, budget, steps):
         if steps == 0:
@@ -29,7 +29,7 @@ def experiment(effect):
             values.append(sum(p*(cost(s,a)+mpc(s,budget-a,steps-1)[0]) for s,p in enumerate(probs)))
         return min(values), int(np.argmin(values))
 
-    rng = np.random.default_rng(982)
+    rng = np.random.default_rng(train_seed)
     q = np.zeros((HORIZON+1,2,BUDGET+1,2))
     for episode in range(12000):
         b, s = BUDGET, episode%2
@@ -43,7 +43,7 @@ def experiment(effect):
 
     scores={}
     for policy in ['inativa','heurística','MPC','Q-learning','híbrida']:
-        rng=np.random.default_rng(42)
+        rng=np.random.default_rng(evaluation_seed)
         costs=[]
         for i in range(1000):
             b,s,total=BUDGET,i%2,0

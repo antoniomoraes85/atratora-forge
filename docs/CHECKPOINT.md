@@ -2,3 +2,4 @@
 2026-12-08T08:44:26.7213323-03:00 • 4bdd85c. Integração 3e25d0b reconciliada. Início de XGBoost, mesmos folds A–D, semente 42, 60 árvores. Saída local outputs/research/scores-resume.json.
 2026-12-08T08:44:49.9515773-03:00 • simulação adicional, sementes pareadas 73 e 101. Preservar a execução original de semente 42. Salvar cada cenário em outputs/sim-seeds.
 2026-12-08T08:45:08.3972748-03:00 • etapa XGBoost concluída, CSV modelos e resumo da interface regenerados. Próxima ação: validar simulação em múltiplas sementes e folders. Branch feat/laboratorio-viario, referência git log --grep=experimento:xgboost.
+2026-12-08T08:45:59.2515013-03:00 • após 44e938f. Simulação e coleção geradas; 40 arquivos em public/vetor-viario/pesquisa/colecao. Testar controles da coleção, simulação e downloads antes de integrar. Referência git log --grep=interface:colecao.
