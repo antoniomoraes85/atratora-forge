@@ -1,0 +1,82 @@
+uf,ano,total,velocidade,causa_acidente,n
+RJ,2024,1928256.0,1674365.0,Ausência de reação do condutor,961
+RO,2024,76538.0,6375.0,Reação tardia ou ineficiente do condutor,187
+SC,2025,834872.0,672780.0,Reação tardia ou ineficiente do condutor,1328
+MT,2025,434833.0,282580.0,Reação tardia ou ineficiente do condutor,500
+DF,2025,87826.0,49385.0,Ausência de reação do condutor,151
+PB,2025,131225.0,40095.0,Ausência de reação do condutor,353
+TO,2025,116935.0,66314.0,Ausência de reação do condutor,141
+SC,2026,993502.0,866418.0,Reação tardia ou ineficiente do condutor,760
+MT,2026,302594.0,210573.0,Reação tardia ou ineficiente do condutor,289
+DF,2026,68537.0,43005.0,Reação tardia ou ineficiente do condutor,90
+TO,2026,57157.0,21135.0,Ausência de reação do condutor,90
+PB,2026,71360.0,15941.0,Ausência de reação do condutor,202
+PR,2024,527438.0,333970.0,Reação tardia ou ineficiente do condutor,1176
+RS,2025,548732.0,378522.0,Ausência de reação do condutor,768
+AC,2025,14672.0,715.0,Reação tardia ou ineficiente do condutor,51
+RS,2026,334448.0,232972.0,Ausência de reação do condutor,426
+AC,2026,7900.0,635.0,Reação tardia ou ineficiente do condutor,25
+MG,2024,829716.0,573378.0,Ausência de reação do condutor,1426
+MA,2024,84748.0,11882.0,Reação tardia ou ineficiente do condutor,142
+PI,2024,85128.0,7452.0,Ausência de reação do condutor,255
+PE,2024,148103.0,20414.0,Ausência de reação do condutor,406
+AM,2024,16951.0,1463.0,Reação tardia ou ineficiente do condutor,27
+AP,2024,16695.0,4892.0,Ausência de reação do condutor,19
+BA,2025,306875.0,106723.0,Ausência de reação do condutor,509
+MS,2025,215702.0,111963.0,Ausência de reação do condutor,428
+RN,2025,103819.0,21289.0,Acessar a via sem observar a presença dos outros veículos,225
+SE,2025,32649.0,3551.0,Ausência de reação do condutor,72
+MS,2026,121905.0,64727.0,Ausência de reação do condutor,232
+RN,2026,65077.0,14754.0,Ausência de reação do condutor,115
+BA,2026,143358.0,16527.0,Acessar a via sem observar a presença dos outros veículos,315
+SE,2026,22598.0,1632.0,Ausência de reação do condutor,52
+SP,2024,1076804.0,898412.0,Reação tardia ou ineficiente do condutor,1172
+ES,2024,646313.0,599501.0,Reação tardia ou ineficiente do condutor,300
+AL,2024,30002.0,5319.0,Acessar a via sem observar a presença dos outros veículos,76
+RR,2024,18677.0,3014.0,Reação tardia ou ineficiente do condutor,13
+GO,2025,615486.0,429491.0,Reação tardia ou ineficiente do condutor,518
+CE,2025,113390.0,34255.0,Ausência de reação do condutor,159
+PA,2025,112452.0,22146.0,Ausência de reação do condutor,200
+GO,2026,349980.0,245417.0,Reação tardia ou ineficiente do condutor,321
+PA,2026,68184.0,11479.0,Reação tardia ou ineficiente do condutor,129
+CE,2026,60096.0,16604.0,Acessar a via sem observar a presença dos outros veículos,102
+SC,2024,629028.0,493269.0,Reação tardia ou ineficiente do condutor,1237
+DF,2024,57940.0,22443.0,Ausência de reação do condutor,146
+TO,2024,70138.0,25226.0,Reação tardia ou ineficiente do condutor,109
+MT,2024,425813.0,284194.0,Reação tardia ou ineficiente do condutor,411
+PB,2024,98122.0,25217.0,Ausência de reação do condutor,287
+RJ,2025,2169958.0,1891327.0,Ausência de reação do condutor,1112
+RO,2025,85147.0,5559.0,Reação tardia ou ineficiente do condutor,214
+RJ,2026,1027494.0,854998.0,Ausência de reação do condutor,657
+RO,2026,49156.0,4040.0,Reação tardia ou ineficiente do condutor,183
+MS,2024,210823.0,116454.0,Ausência de reação do condutor,324
+BA,2024,408872.0,213602.0,Reação tardia ou ineficiente do condutor,485
+RN,2024,107255.0,21834.0,Acessar a via sem observar a presença dos outros veículos,200
+SE,2024,33001.0,6365.0,Acessar a via sem observar a presença dos outros veículos,56
+MG,2025,1132858.0,854138.0,Ausência de reação do condutor,1692
+PE,2025,156752.0,15205.0,Ausência de reação do condutor,453
+AP,2025,12935.0,1487.0,Acessar a via sem observar a presença dos outros veículos,34
+PI,2025,96784.0,9789.0,Ausência de reação do condutor,299
+MA,2025,119795.0,8221.0,Acessar a via sem observar a presença dos outros veículos,186
+AM,2025,17757.0,1259.0,Reação tardia ou ineficiente do condutor,21
+MG,2026,742097.0,574113.0,Ausência de reação do condutor,934
+PE,2026,101811.0,10264.0,Ausência de reação do condutor,274
+PI,2026,52650.0,3394.0,Ausência de reação do condutor,175
+AP,2026,9477.0,784.0,Acessar a via sem observar a presença dos outros veículos,14
+MA,2026,91423.0,9490.0,Acessar a via sem observar a presença dos outros veículos,121
+AM,2026,11648.0,612.0,Reação tardia ou ineficiente do condutor,11
+GO,2024,357736.0,210654.0,Ausência de reação do condutor,433
+CE,2024,121264.0,54928.0,Acessar a via sem observar a presença dos outros veículos,171
+PA,2024,111267.0,31685.0,Ausência de reação do condutor,169
+SP,2025,1421062.0,1227109.0,Reação tardia ou ineficiente do condutor,1054
+ES,2025,532853.0,480374.0,Reação tardia ou ineficiente do condutor,360
+RR,2025,22024.0,2543.0,Ingestão de álcool pelo condutor,15
+AL,2025,37953.0,8075.0,Acessar a via sem observar a presença dos outros veículos,75
+ES,2026,238279.0,201908.0,Reação tardia ou ineficiente do condutor,197
+SP,2026,596129.0,491916.0,Reação tardia ou ineficiente do condutor,602
+RR,2026,13476.0,1469.0,Ausência de reação do condutor,13
+AL,2026,27008.0,4679.0,Ausência de reação do condutor,56
+RS,2024,584130.0,389136.0,Reação tardia ou ineficiente do condutor,701
+AC,2024,9263.0,214.0,Reação tardia ou ineficiente do condutor,40
+PR,2025,729128.0,512500.0,Reação tardia ou ineficiente do condutor,1329
+PR,2026,524082.0,383356.0,Ausência de reação do condutor,775

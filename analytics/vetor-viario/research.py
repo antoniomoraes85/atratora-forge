@@ -4,6 +4,7 @@ from time import perf_counter
 from xgboost import XGBRegressor
 from pathlib import Path
 import argparse
+import hashlib
 
 import duckdb
 import numpy as np
@@ -19,6 +20,20 @@ from sklearn.decomposition import PCA
 import statsmodels.api as sm
 
 from infractions_pilot import STATES, REGIONS
+
+
+def features(panel):
+    panel=panel.sort_values(["uf","week"]).copy()
+    for key,col in [('qty','lag_qty'),('speed','lag_speed')]:
+        panel[col]=np.log1p(panel.groupby('uf')[key].shift().where(panel.groupby('uf')['observed'].shift().eq(7)))
+    for col in ['crashes','serious']:
+        g=panel.groupby('uf')[col]
+        panel[col+'_prev']=g.shift()
+        panel[col+'_avg']=g.transform(lambda s:s.shift().rolling(8).mean())
+    panel['quarter']=panel.week.dt.quarter
+    angle=2*np.pi*panel.week.dt.dayofyear/365.25
+    panel['sin'],panel['cos']=np.sin(angle),np.cos(angle)
+    return panel
 
 
 def evaluate(frame, previous, checkpoint):
@@ -76,6 +91,9 @@ def evaluate(frame, previous, checkpoint):
                     scale = StandardScaler().fit(x)
                     model = sm.GLM(train[target],sm.add_constant(scale.transform(x)),family=sm.families.NegativeBinomial(alpha=1)).fit()
                     record('Binomial negativa',group,model.predict(sm.add_constant(scale.transform(test[cols]),has_constant='add')))
+    temporary=checkpoint.with_suffix(".tmp")
+    temporary.write_text(json.dumps(output),encoding="utf8")
+    temporary.replace(checkpoint)
     return output
 
 
@@ -107,19 +125,12 @@ def run(root, warehouse, dest):
     data['observed']=data.day.isin(daily.day.unique())
     data['week']=data.day-pd.to_timedelta(data.day.dt.weekday,unit='D')
     panel=data.groupby(['uf','week']).agg({k:'sum' for k in ['qty','speed','crashes','serious','observed']}).reset_index()
-    for key,col in [('qty','lag_qty'),('speed','lag_speed')]:
-        panel[col]=np.log1p(panel.groupby('uf')[key].shift().where(panel.groupby('uf')['observed'].shift().eq(7)))
-    for col in ['crashes','serious']:
-        g=panel.groupby('uf')[col]
-        panel[col+'_prev']=g.shift()
-        panel[col+'_avg']=g.transform(lambda s:s.shift().rolling(8).mean())
-    panel['quarter']=panel.week.dt.quarter
-    angle=2*np.pi*panel.week.dt.dayofyear/365.25
-    panel['sin'],panel['cos']=np.sin(angle),np.cos(angle)
+    panel=features(panel)
     valid=panel[panel.observed.eq(7)].dropna()
-    checkpoint=dest/'scores-resume.json'
-    existing=dest/'research.json'
-    previous=json.loads(checkpoint.read_text(encoding='utf8')) if checkpoint.exists() else (json.loads(existing.read_text(encoding='utf8'))['scores'] if existing.exists() else [])
+    signature=hashlib.sha256(pd.util.hash_pandas_object(valid,index=False).values.tobytes() +
+                             Path(__file__).read_bytes()).hexdigest()
+    checkpoint=dest/('scores-'+signature+'.json')
+    previous=json.loads(checkpoint.read_text(encoding='utf8')) if checkpoint.exists() else []
     scores=evaluate(valid,previous,checkpoint)
     monthly=data[data.observed].assign(month=lambda x:x.day.dt.strftime('%Y-%m')).groupby(['month','uf'])[['qty','speed','crashes','serious']].sum().reset_index()
     centered=monthly[['qty','serious']]-monthly.groupby('uf')[['qty','serious']].transform('mean')

@@ -46,6 +46,7 @@ export function ResearchPanel({scope}:Props) {
       <p>Custo médio em oito semanas simuladas. Cada estratégia tem orçamento de três ações educativas. A faixa mostra os extremos das médias de três sementes.</p>
       {simulations.filter(r=>r.effect===effect).map(r=><p key={r.policy}><strong>{r.policy}</strong> · {format(r.mean)} ({format(r.minimum)} a {format(r.maximum)})</p>)}
       <p>O efeito é uma hipótese do simulador. Os valores não medem benefício real.</p></details>
+    <p><a download href={import.meta.env.BASE_URL+'vetor-viario/pesquisa/calibracao-contagens.csv'}>Calibração das contagens por quintil (CSV)</a> · <a download href={import.meta.env.BASE_URL+'vetor-viario/pesquisa/perfis-uf.csv'}>Perfil anual por UF e causa mais registrada (CSV)</a></p>
     <h3>Coleção de folders</h3>
     <div className="vv-predict-filters"><label className="vv-field">Tema<select value={topic} onChange={e=>setTopic(e.target.value)}>
       {collection.map(f=><option key={f.slug} value={f.slug}>{f.title}</option>)}</select></label>

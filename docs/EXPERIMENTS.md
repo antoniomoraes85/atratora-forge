@@ -3,3 +3,5 @@
 XGBoost Poisson, 60 árvores, profundidade 3, seed 42. Resultados nos 48 registros XGBoost do CSV de modelos; coluna seconds registra ajuste e avaliação. Demais resultados recuperados do checkpoint.
 
 Simulação concluída com sementes de avaliação 42, 73, 101, treino 982, 1013 e 1041. Executar simulation_seeds.py; médias por cenário em src/modules/vetor-viario/data/sim-seeds.json. Dez temas gerados por folder_collection.py, cada um em PNG/SVG e duas proporções.
+
+Calibração de contagens de HistGradientBoosting por quintil de previsão, nos mesmos três folds temporais. Valores observados e esperados em calibracao-contagens.csv. Teste de alteração das respostas futuras em test_research_features.py. A retomada dos novos experimentos usa hash dos atributos do painel e do código, evitando reaproveitar pontuações de outra edição.
