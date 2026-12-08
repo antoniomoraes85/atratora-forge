@@ -15,7 +15,7 @@ export const PRODUCT_GROUPS: ProductGroup[] = [
     id: 'evidencias',
     label: 'Evidências e análises',
     description: 'Arquivos, dispositivos, incidentes e exames técnicos.',
-    toolIds: ['vetor-evidence','vetor-mobile','vetor-media','vetor-documents','vetor-fraud','vetor-forense'],
+    toolIds: ['vetor-evidence','vetor-mobile','vetor-media','vetor-documents','vetor-fraud','vetor-forense','vetor-viario'],
   },
   {
     id: 'documentacao',

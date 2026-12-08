@@ -1,0 +1,79 @@
+{
+  "portal": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf",
+  "retrieved_utc": "2026-12-08T00:07:04.502408+00:00",
+  "reuse": "Portal PRF: uso, reuso e redistribuição livres.",
+  "files": [
+    {
+      "file": "datatran2026.csv",
+      "reference": "https://drive.google.com/file/d/1A3IirNm0AzRaSosA1IS94DOVmvKsn0Ol/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1A3IirNm0AzRaSosA1IS94DOVmvKsn0Ol&export=download&confirm=t",
+      "official_sha256": "dfde72ae021a44b7f654f7c51a5d3c04ecff7f79ad3fa79bf615a6d63199d76b",
+      "local_sha256": "dfde72ae021a44b7f654f7c51a5d3c04ecff7f79ad3fa79bf615a6d63199d76b",
+      "match": true
+    },
+    {
+      "file": "acidentes2026.csv",
+      "reference": "https://drive.google.com/file/d/1B_rvx1kPHuFowP5rs84ZO-57gN8yUs85/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1B_rvx1kPHuFowP5rs84ZO-57gN8yUs85&export=download&confirm=t",
+      "official_sha256": "7a77e147168c0d97132ffc57be050f22407ce128dcd145e5471cccd63a7529e3",
+      "local_sha256": "7a77e147168c0d97132ffc57be050f22407ce128dcd145e5471cccd63a7529e3",
+      "match": true
+    },
+    {
+      "file": "acidentes2026_todas_causas_tipos.csv",
+      "reference": "https://drive.google.com/file/d/1EsGox0UnBWSaM6mrkNSUlYUOecubLCsh/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1EsGox0UnBWSaM6mrkNSUlYUOecubLCsh&export=download&confirm=t",
+      "official_sha256": "efad67129f86b1502ac48a557ff0ffe7e6b5a4a3a6fc14e606e86ea1dfb62393",
+      "local_sha256": "efad67129f86b1502ac48a557ff0ffe7e6b5a4a3a6fc14e606e86ea1dfb62393",
+      "match": true
+    },
+    {
+      "file": "datatran2025.csv",
+      "reference": "https://drive.google.com/file/d/1-G3MdmHBt6CprDwcW99xxC4BZ2DU5ryR/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1-G3MdmHBt6CprDwcW99xxC4BZ2DU5ryR&export=download&confirm=t",
+      "official_sha256": "bb844d45a07b5b50f5f76011e28f47e370fa6742e9211edac5510dcbe72ce4d8",
+      "local_sha256": "bb844d45a07b5b50f5f76011e28f47e370fa6742e9211edac5510dcbe72ce4d8",
+      "match": true
+    },
+    {
+      "file": "acidentes2025.csv",
+      "reference": "https://drive.google.com/file/d/1-Gp9S-ALO0D1nT8S_OKoC8xlW7BY8F82/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1-Gp9S-ALO0D1nT8S_OKoC8xlW7BY8F82&export=download&confirm=t",
+      "official_sha256": "5bdd2e3186cbe3ccfc915f895b9f2c2454142ce712b75f0d58728dab72a1babe",
+      "local_sha256": "5bdd2e3186cbe3ccfc915f895b9f2c2454142ce712b75f0d58728dab72a1babe",
+      "match": true
+    },
+    {
+      "file": "acidentes2025_todas_causas_tipos.csv",
+      "reference": "https://drive.google.com/file/d/1-PJGRbfSe7PVjU37A3wTCls_NRXyVGRD/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=1-PJGRbfSe7PVjU37A3wTCls_NRXyVGRD&export=download&confirm=t",
+      "official_sha256": "b48968a8017a9abda7b6149c894554c7cc3ca1c09257c7dedf2937ebce02e0d3",
+      "local_sha256": "b48968a8017a9abda7b6149c894554c7cc3ca1c09257c7dedf2937ebce02e0d3",
+      "match": true
+    },
+    {
+      "file": "datatran2024.csv",
+      "reference": "https://drive.google.com/file/d/14lB0vqMFkaZj8HZ44b0njYgxs9nAN8KO/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=14lB0vqMFkaZj8HZ44b0njYgxs9nAN8KO&export=download&confirm=t",
+      "official_sha256": "7d26e6f4528c2ca2636a8fea2c5bc8755a0ff6a182d82c238a8793b016e4366d",
+      "local_sha256": "7d26e6f4528c2ca2636a8fea2c5bc8755a0ff6a182d82c238a8793b016e4366d",
+      "match": true
+    },
+    {
+      "file": "acidentes2024.csv",
+      "reference": "https://drive.google.com/file/d/14lVfqdoE2gxDliaKZu7K9Mx6847maPtl/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=14lVfqdoE2gxDliaKZu7K9Mx6847maPtl&export=download&confirm=t",
+      "official_sha256": "849b45d9980e479eece51fa6a40dc2b988c608641353e0664f6780d893d9e250",
+      "local_sha256": "849b45d9980e479eece51fa6a40dc2b988c608641353e0664f6780d893d9e250",
+      "match": true
+    },
+    {
+      "file": "acidentes2024_todas_causas_tipos.csv",
+      "reference": "https://drive.google.com/file/d/14qBOhrE1gioVtuXgxkCJ9kCA8YtUGXKA/view?usp=sharing/download",
+      "download": "https://drive.usercontent.google.com/download?id=14qBOhrE1gioVtuXgxkCJ9kCA8YtUGXKA&export=download&confirm=t",
+      "official_sha256": "a6457e965dc360cc1bc7dd0fd90929b0a56dee085352f1d0d4e4b6b4f8b61300",
+      "local_sha256": "a6457e965dc360cc1bc7dd0fd90929b0a56dee085352f1d0d4e4b6b4f8b61300",
+      "match": true
+    }
+  ]
+}

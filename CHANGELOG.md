@@ -1,3 +1,13 @@
+# Rodada 2 — Preditor experimental e ícones funcionais
+
+- Coeficientes estimados e testados temporalmente sobre datatran 2024–2026, interface local, mapa semanal, métricas e testes unitários.
+- Vitrine de funcionalidades com ícones vetoriais em vez de fotos; atalho Vetor Viário na Home.
+- Validação completa do build e procedência oficial pendentes; não publicar como previsão operacional.
+
+# Piloto Vetor Viário — 07/12/2026 (branch de revisão)
+
+- Novo módulo estatístico, agregados preliminares e gráficos SVG; publicação condicionada à validação de fontes e testes. Previsão ainda não implementada.
+
 # CHANGELOG
 
 Todas as alterações notáveis neste projeto serão documentadas neste arquivo.

@@ -1,0 +1,42 @@
+{
+  "segments": 30,
+  "km_per_segment": 50,
+  "min_occurrences_train": 50,
+  "cutoff": "2026-10-31",
+  "excluded_missing_location": 0,
+  "test_events": 451,
+  "test_windows": 36480,
+  "validation": {
+    "0": {
+      "mae": 0.02935792756952004,
+      "rmse": 0.11965667722092564,
+      "mean_poisson_deviance": 0.12002783817190384
+    },
+    "4": {
+      "mae": 0.02937099131029899,
+      "rmse": 0.1197087079648189,
+      "mean_poisson_deviance": 0.1206514997426388
+    },
+    "16": {
+      "mae": 0.029378051813036737,
+      "rmse": 0.11967113778582997,
+      "mean_poisson_deviance": 0.12018575922966224
+    },
+    "64": {
+      "mae": 0.029374881422184498,
+      "rmse": 0.11966059669261064,
+      "mean_poisson_deviance": 0.12006265597717947
+    }
+  },
+  "selected": 0,
+  "weekly": {
+    "mae": 0.02685689993505834,
+    "rmse": 0.11084366127449878,
+    "mean_poisson_deviance": 0.10950487122411502
+  },
+  "candidate": {
+    "mae": 0.02685689993505834,
+    "rmse": 0.11084366127449878,
+    "mean_poisson_deviance": 0.10950487122411502
+  }
+}

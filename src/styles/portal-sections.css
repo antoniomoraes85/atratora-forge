@@ -126,3 +126,6 @@
   .vf-feature-card,.vf-feature-image img {transition:none!important;}
   .vf-feature-card:hover,.vf-feature-card:hover .vf-feature-image img {transform:none;}
 }
+
+/* Vitrine funcional: símbolos vetoriais em vez de fotografias decorativas. */
+.vf-feature-image{height:142px;background:#edf2f1;display:grid;place-items:center;border-bottom:1px solid #dbe4e1}.vf-feature-image::after{display:none}.vf-feature-image-index{color:#647b80;text-shadow:none}.vf-feature-symbol{color:#254650;display:flex;align-items:center;justify-content:center;padding:12px}.vf-icon-pair{position:relative;display:flex;align-items:center;gap:4px}.vf-icon-pair>svg:last-child{color:#986b2c}.vf-feature-status{bottom:9px;right:9px}

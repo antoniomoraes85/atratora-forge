@@ -33,3 +33,6 @@ tests/private-fixtures/
 # Arquivos de sistema
 .DS_Store
 Thumbs.db
+
+# Microdados locais da PRF
+/ACIDENTES/
