@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import edition from './data/edition.json';
 import './vetor-viario.css';
+import { Predictor } from './Predictor';
 
 type Scope = keyof typeof edition.scopes;
 type Metric = 'all' | 'serious' | 'fatal' | 'grave_nonfatal';
@@ -25,7 +26,7 @@ export function VetorViario() {
       <div className="vv-ranking">{ranking.map(([name,v])=><div key={name} className="vv-row"><span>{name}</span><div className="vv-track"><div className={name==='DEL01-RS'?'vv-bar vv-focus':'vv-bar'} style={{width:100*v[metric]/max+'%'}} /></div><strong>{fmt(v[metric])}</strong></div>)}</div>
       <p>Contagens de sinistros distintos; não representam horas trabalhadas, risco por veículo ou necessidade comprovada de efetivo.</p>
     </section>
-    <section className="vv-panel"><h2>Previsão de sinistros</h2><p><strong>Em pesquisa — não operacional.</strong> O módulo futuro avaliará padrões espaço-temporais e modelos prospectivos com teste temporal independente. Nenhum risco ou previsão validada é apresentado nesta edição.</p></section>
+    <Predictor />
     <section className="vv-panel"><h2>Materiais de divulgação</h2><p>Peças preliminares para revisão. Não são comunicação oficial da PRF.</p><div className="vv-downloads">{['ranking.svg','folder-feed.svg','folder-story.svg'].map(f=><a key={f} href={import.meta.env.BASE_URL+'vetor-viario/2026-10/'+f} download>{f}</a>)}</div></section>
     <section className="vv-panel"><h2>Fontes e rastreabilidade</h2><p>{fmt(edition.rows)} linhas de origem.</p><p><a href={edition.source_url} target="_blank" rel="noreferrer">Portal oficial de dados abertos da PRF</a> · <a href={edition.dictionary_url} target="_blank" rel="noreferrer">Dicionário oficial</a></p><details><summary>Arquivos e SHA-256</summary>{edition.files.map(f=><p key={f.name}>{f.name} — {fmt(f.rows)} linhas<br/><code>{f.sha256}</code></p>)}</details><p>Plataforma independente, sem chancela institucional. Sem microdados publicados.</p></section>
   </main>;

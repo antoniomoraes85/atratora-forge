@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, BadgeCheck, BookOpen, ChevronRight, FileImage,
-  FileText, LockKeyhole, ShieldCheck, Smartphone, Zap, Target, Compass, Eye,
+  FileText, LockKeyhole, ShieldCheck, Smartphone, Zap, Target, Compass, Eye, Activity,
 } from 'lucide-react';
 import { TOOLS_CATALOG, type ToolDefinition } from '../../app/config/tools';
 import { BlackHoleField } from '../../components/ui/BlackHoleField';
@@ -61,7 +61,7 @@ export const Home = () => (
             </Link>
           </div>
           <div className="vf-light-hero-footnote" aria-label="Disponibilidade dos recursos">
-            <span><span className="vf-light-hero-count">02</span> ferramentas disponíveis</span>
+            <span><span className="vf-light-hero-count">03</span> ferramentas disponíveis</span>
             <span className="vf-light-footnote-divider" aria-hidden="true" />
             <span><span className="vf-light-hero-count">06</span> módulos planejados</span>
           </div>
@@ -76,7 +76,7 @@ export const Home = () => (
           <h2 id="vf-available">Ferramentas disponíveis</h2>
           <p>Acesse diretamente os recursos técnicos já implementados.</p>
         </div>
-        <span className="vf-light-status is-active"><BadgeCheck size={14} /> 2 disponíveis</span>
+        <span className="vf-light-status is-active"><BadgeCheck size={14} /> 3 disponíveis</span>
       </div>
       <div className="vf-light-active-grid">
         <Link className="vf-light-active-card" to="/tools/vetor-forense">
@@ -99,15 +99,18 @@ export const Home = () => (
             <small className="vf-light-legacy-label">Conversor .CROQUI</small>
           </div>
         </Link>
+        <Link className="vf-light-active-card" to="/tools/vetor-viario">
+          <span className="vf-light-active-icon"><Activity size={22} strokeWidth={1.75} /></span>
+          <div className="vf-light-active-content"><span className="vf-light-tool-eyebrow">SEGURANÇA VIÁRIA · EXPERIMENTAL</span><h3>Preditor de Sinistros e Estatística</h3><p>Dados abertos, gráficos comparativos e estimativas por dia e horário.</p><strong>Acessar Vetor Viário <ArrowRight size={16} /></strong></div>
+        </Link>
       </div>
     </section>
-
     <section className="vf-light-feature-showcase vf-portal-section" id="vf-features" aria-labelledby="vf-feature-title">
       <div className="vf-portal-section-top">
         <div>
           <span className="vf-light-section-kicker">CONHEÇA A PLATAFORMA</span>
           <h2 id="vf-feature-title">Funcionalidades em destaque</h2>
-          <p>Entenda o objetivo de cada módulo com imagens ilustrativas e status real de disponibilidade.</p>
+          <p>Entenda o objetivo de cada módulo com ícones técnicos e status real de disponibilidade.</p>
         </div>
         <Link to="/features" className="vf-light-inline-link">Conheça todas <ArrowRight size={16} /></Link>
       </div>

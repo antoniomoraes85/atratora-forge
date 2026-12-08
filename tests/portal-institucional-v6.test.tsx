@@ -45,11 +45,11 @@ describe('Vetor Forense v6 — portal institucional + animação', () => {
     }
   });
 
-  it('mostra imagem e descrição de funcionalidades com acesso somente às existentes', () => {
+  it('mostra ícone e descrição de funcionalidades com acesso somente às existentes', () => {
     const html = render(<Features />);
     expect(html).toContain('Funcionalidades');
-    expect(html).toContain('guides/dynamics-guide.png');
-    expect(html).toContain('guides/croqui-converter-guide.png');
+    expect(html).toContain('data-feature-icon=\"dynamics\"');
+    expect(html).toContain('data-feature-icon=\"croqui\"');
     expect(html).toContain('href="/tools/vetor-forense"');
     expect(html).toContain('href="/tools/croqui-converter"');
     expect(html).toContain('Planejado');
