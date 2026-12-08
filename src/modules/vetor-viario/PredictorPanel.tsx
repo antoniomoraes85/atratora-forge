@@ -1,27 +1,27 @@
 import { useState } from 'react';
-import { models, cutoff, forecast, days, slots, type Area } from './predictor';
+import { Activity, CalendarDays, Clock3, MapPin, Info, Target } from 'lucide-react';
+import { models,cutoff,forecast,days,slots,type Area } from './predictor';
 import data from './data/predictor.json';
 const fmt=(n:number,d=3)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const iso=(d:Date)=>d.toISOString().slice(0,10);
 export function Predictor(){
-  const [area,setArea]=useState<Area>('DEL01-RS');
-  const [date,setDate]=useState(()=>new Date().toISOString().slice(0,10)>cutoff?new Date().toISOString().slice(0,10):'2026-11-01');
-  const [slot,setSlot]=useState(2);
-  const model=models[area];
-  let expected:number|null=null;
-  try{expected=forecast(area,date,slot)}catch{/* invalid dates remain unestimated */}
-  const max=Math.max(...model.rates,0.001);
-  const gain=100*(1-model.model.mae/model.baseline.mae);
-  return <section className="vv-panel" id="preditor">
-    <h2>Preditor de Sinistros</h2>
-    <p><strong>Experimental • contagem esperada, não alerta operacional.</strong> Modelo de referência baseado em padrões semanais, com teste temporal. Não utiliza condições atuais de tráfego, clima ou infraestrutura.</p>
-    <div className="vv-predict-filters">
-      <label>Área <select value={area} onChange={e=>setArea(e.target.value as Area)}>{Object.keys(models).map(k=><option key={k}>{k}</option>)}</select></label>
-      <label>Data <input type="date" min="2026-11-01" value={date} onChange={e=>setDate(e.target.value)} /></label>
-      <label>Janela <select value={slot} onChange={e=>setSlot(Number(e.target.value))}>{slots.map((s,i)=><option key={s} value={i}>{s}</option>)}</select></label>
-    </div>
-    <div className="vv-kpis"><article><small>Sinistros graves ou fatais esperados por janela</small><strong>{expected===null?'—':fmt(expected)}</strong><small>{expected===null?'Data inválida ou anterior ao corte.':'Média estimada, não número certo de eventos.'}</small></article><article><small>Erro absoluto médio no teste</small><strong>{fmt(model.model.mae)}</strong><small>Referência constante: {fmt(model.baseline.mae)}</small></article><article><small>Redução de MAE contra referência</small><strong>{fmt(gain,1)}%</strong><small>{gain<2?'Ganho pequeno ou inexistente.':'Ganho observado no teste temporal.'}</small></article></div>
-    <h3>Perfil semanal estimado</h3><p>Escala relativa à própria área; cada célula mostra a média esperada. As cores não representam risco individual.</p>
-    <div className="vv-heat-scroll"><table className="vv-heat"><thead><tr><th>Dia</th>{slots.map(s=><th key={s}>{s}</th>)}</tr></thead><tbody>{days.map((day,i)=><tr key={day}><th>{day}</th>{slots.map((s,j)=>{const v=model.rates[i*4+j];return <td key={s} style={{background:'rgba(184,137,66,'+(0.12+0.68*v/max)+')',color:'#172431'}}>{fmt(v)}</td>})}</tr>)}</tbody></table></div>
-    <details><summary>Metodologia, métricas e fontes</summary><p>{data.method} Teste de {model.test_windows} janelas, {model.test_events} eventos observados. RMSE: {fmt(model.model.rmse)} vs {fmt(model.baseline.rmse)}. Deviance de Poisson: {fmt(model.model.mean_poisson_deviance)} vs {fmt(model.baseline.mean_poisson_deviance)}. Regularização α={model.alpha}. {model.model.mean_poisson_deviance>=model.baseline.mean_poisson_deviance?'A referência constante teve deviance igual ou melhor; não usar como evidência de vantagem preditiva.':''}</p><p>O modelo não distingue feriados, meses nem trechos específicos; repete o padrão semanal. Não é calibrado como probabilidade. Contagem zero pressupõe cobertura contínua dos registros. Corte {cutoff}. {data.source_status}</p>{data.sources.map(f=><p key={f.name}>{f.name} · {f.rows.toLocaleString('pt-BR')} registros · SHA-256 <code>{f.sha256}</code></p>)}</details>
-  </section>
+ const [area,setArea]=useState<Area>('DEL01-RS');
+ const [date,setDate]=useState(()=>iso(new Date())>cutoff?iso(new Date()):'2026-11-01');
+ const [slot,setSlot]=useState(2);
+ const [unit,setUnit]=useState<'100'|'1'>('100');
+ const model=models[area];let expected:number|null=null;
+ try{expected=forecast(area,date,slot)}catch{/* invalid */}
+ const max=Math.max(...model.rates,0.001),min=Math.min(...model.rates),mean=model.rates.reduce((a,b)=>a+b,0)/28;
+ const gain=100*(1-model.model.mae/model.baseline.mae);
+ const day=expected===null?-1:(new Date(date+'T00:00:00Z').getUTCDay()+6)%7;
+ const top=model.rates.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).slice(0,3);
+ const factor=unit==='100'?100:1;
+ const show=(v:number)=>fmt(v*factor,unit==='100'?1:3);
+ const pick=(i:number,j:number)=>{let d=new Date((date>cutoff?date:'2026-11-01')+'T00:00:00Z');if(!Number.isFinite(d.getTime()))d=new Date('2026-11-01T00:00:00Z');const shift=(i-(d.getUTCDay()+6)%7+7)%7;d.setUTCDate(d.getUTCDate()+shift);setDate(iso(d));setSlot(j);};
+ return <section className="vv-panel vv-predict" id="preditor"><span className="vv-kicker"><Activity size={15}/> INTELIGÊNCIA PREDITIVA</span><div className="vv-section-head"><div><h2>Preditor de Sinistros</h2><p>Explore a contagem esperada de sinistros graves ou fatais para uma área, dia e horário.</p></div><span className="vv-experiment">Modelo experimental</span></div>
+ <div className="vv-predict-filters"><label className="vv-field"><MapPin size={17}/> Área<select value={area} onChange={e=>setArea(e.target.value as Area)}>{Object.keys(models).map(k=><option key={k}>{k}</option>)}</select></label><label className="vv-field"><CalendarDays size={17}/> Data<input type="date" min="2026-11-01" value={date} onChange={e=>setDate(e.target.value)}/></label><label className="vv-field"><Clock3 size={17}/> Janela<select value={slot} onChange={e=>setSlot(Number(e.target.value))}>{slots.map((s,i)=><option key={s} value={i}>{s}</option>)}</select></label></div>
+ <div className="vv-estimate" aria-live="polite"><div><small>{day>=0?days[day]+' • '+slots[slot]:'Data inválida'} • {area}</small><strong>{expected===null?'—':show(expected)}</strong><span>{unit==='100'?'sinistros esperados em 100 janelas equivalentes':'sinistros esperados por janela de 6 horas'}</span><p>{expected===null?'Informe uma data válida após o corte.':mean>0?'Esta janela tem média estimada '+fmt(expected/mean,2)+'× a média das 28 janelas semanais da área.':'Sem eventos na referência.'}</p></div><div className="vv-explain"><Info size={22}/><h3>Como interpretar</h3><p>Uma média de 8,3 em 100 janelas equivale a 0,083 por janela. Não significa 8,3% de probabilidade nem garante ocorrência.</p><div className="vv-unit"><button type="button" aria-pressed={unit==='100'} onClick={()=>setUnit('100')}>Por 100 janelas</button><button type="button" aria-pressed={unit==='1'} onClick={()=>setUnit('1')}>Por janela</button></div></div></div>
+ <div className="vv-split"><div><h3>Perfil semanal estimado</h3><p>Clique em uma célula para selecionar a próxima data equivalente a esse dia e horário.</p><div className="vv-heat-scroll"><table className="vv-heat"><thead><tr><th>Dia</th>{slots.map(s=><th key={s}>{s}</th>)}</tr></thead><tbody>{days.map((d,i)=><tr key={d}><th>{d}</th>{slots.map((s,j)=>{const v=model.rates[i*4+j],t=max===min?0:(v-min)/(max-min);return <td key={s}><button type="button" aria-pressed={day===i&&slot===j} onClick={()=>pick(i,j)} title={d+' '+s+': '+fmt(v)+' por janela'} style={{background:t>.72?'#8b5627':t>.42?'#d8aa69':'#f3e7d1',color:t>.72?'#fff':'#182632'}}>{show(v)}</button></td>})}</tr>)}</tbody></table></div><div className="vv-legend"><span>Menor média</span><i/><span>Maior média</span></div><small>Escala relativa à área; não representa risco individual.</small></div><aside className="vv-top"><h3>Maiores médias estimadas</h3>{top.map((r,i)=><button key={r.i} type="button" onClick={()=>pick(Math.floor(r.i/4),r.i%4)}><span>{i+1}</span><div><b>{days[Math.floor(r.i/4)]}</b><small>{slots[r.i%4]}</small></div><strong>{show(r.v)}</strong></button>)}<p>O padrão se repete semanalmente. Não usa trânsito, clima ou infraestrutura em tempo real.</p></aside></div>
+ <details className="vv-method"><summary><Target size={18}/> Qualidade científica do modelo</summary><div className="vv-kpis"><article><small>Erro absoluto médio (MAE)</small><strong>{fmt(model.model.mae)}</strong><small>Referência constante: {fmt(model.baseline.mae)}</small></article><article><small>Redução de MAE</small><strong>{fmt(gain,1)}%</strong><small>{gain<2?'Ganho pequeno, inexistente ou negativo.':'Ganho observado no teste temporal.'}</small></article><article><small>Janelas no teste independente</small><strong>{model.test_windows.toLocaleString('pt-BR')}</strong><small>{model.test_events.toLocaleString('pt-BR')} eventos observados</small></article></div><p>{data.method} RMSE: {fmt(model.model.rmse)} vs {fmt(model.baseline.rmse)}. Deviance de Poisson: {fmt(model.model.mean_poisson_deviance)} vs {fmt(model.baseline.mean_poisson_deviance)}. α={model.alpha}. {model.model.mean_poisson_deviance>=model.baseline.mean_poisson_deviance?'A referência constante teve deviance igual ou melhor.':''}</p><p>Sem calibração probabilística; cobertura contínua presumida. Corte {cutoff}. {data.source_status} Experimento por trecho e calendário: <a href="https://github.com/antoniomoraes85/atratora-forge/blob/main/docs/VETOR_VIARIO.md" target="_blank" rel="noreferrer">metodologia e resultados</a>.</p>{data.sources.map(f=><p key={f.name}>{f.name} · {f.rows.toLocaleString('pt-BR')} registros · SHA-256 <code>{f.sha256}</code></p>)}</details>
+ <p className="vv-foot">Ferramenta exploratória, não alerta operacional. Na DEL01-RS, o ganho de MAE é de aproximadamente 0,6%; ainda não há evidência de desempenho suficiente para decisões de despacho.</p></section>;
 }

@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';
+import history from '../src/modules/vetor-viario/data/historical.json';
+import edition from '../src/modules/vetor-viario/data/edition.json';
+describe('Histórico observado',()=>{it('reconcilia contagens de 28 janelas com total grave/fatal',()=>{for(const k of Object.keys(history) as (keyof typeof history)[]){expect(history[k].weekly).toHaveLength(28);expect(history[k].weekly.reduce((a,b)=>a+b,0)).toBe(edition.scopes[k].serious);expect(history[k].all).toBe(edition.scopes[k].all);}});it('o ranking fatal não confunde todos os sinistros com fatais',()=>{expect(edition.ranking['DEL08-RS'].fatal).toBe(113);expect(edition.ranking['DEL01-RS'].fatal).toBe(84);});});
