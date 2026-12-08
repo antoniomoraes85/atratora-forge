@@ -51,6 +51,7 @@ MAE médio das três janelas temporais. As referências e os candidatos com toda
 | crashes | Poisson | não | 11.887 |
 | crashes | RF | não | 5.899 |
 | crashes | Sazonal UF | não | 6.201 |
+| crashes | XGBoost | não | 5.851 |
 | crashes | Binomial negativa | sim | 32.801 |
 | crashes | Constante UF | sim | 94.948 |
 | crashes | HistGradientBoosting | sim | 14.315 |
@@ -59,6 +60,7 @@ MAE médio das três janelas temporais. As referências e os candidatos com toda
 | crashes | Poisson | sim | 25.773 |
 | crashes | RF | sim | 16.959 |
 | crashes | Sazonal UF | sim | 94.948 |
+| crashes | XGBoost | sim | 16.210 |
 | serious | Binomial negativa | não | 5.492 |
 | serious | Constante UF | não | 2.873 |
 | serious | HistGradientBoosting | não | 2.954 |
@@ -67,6 +69,7 @@ MAE médio das três janelas temporais. As referências e os candidatos com toda
 | serious | Poisson | não | 4.313 |
 | serious | RF | não | 2.958 |
 | serious | Sazonal UF | não | 2.973 |
+| serious | XGBoost | não | 2.946 |
 | serious | Binomial negativa | sim | 10.715 |
 | serious | Constante UF | sim | 21.986 |
 | serious | HistGradientBoosting | sim | 6.596 |
@@ -75,6 +78,7 @@ MAE médio das três janelas temporais. As referências e os candidatos com toda
 | serious | Poisson | sim | 6.840 |
 | serious | RF | sim | 9.061 |
 | serious | Sazonal UF | sim | 21.986 |
+| serious | XGBoost | sim | 8.831 |
 
 ## Limitações
 

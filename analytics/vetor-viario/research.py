@@ -1,5 +1,7 @@
 """Avaliação retrospectiva por UF e semana, com ablação e validação cronológica."""
 import json
+from time import perf_counter
+from xgboost import XGBRegressor
 from pathlib import Path
 import argparse
 
@@ -19,8 +21,9 @@ import statsmodels.api as sm
 from infractions_pilot import STATES, REGIONS
 
 
-def evaluate(frame):
-    output = []
+def evaluate(frame, previous, checkpoint):
+    output = list(previous)
+    done={(r['target'],r['fold'],r['south'],r['model'],r['group']) for r in output}
     for target in ['crashes','serious']:
         history = [target+'_prev', target+'_avg']
         for start,end in [('2025-04-07','2025-07-07'),('2025-10-06','2026-01-05'),
@@ -32,6 +35,8 @@ def evaluate(frame):
                     train = train[~train.uf.isin(REGIONS['Sul'])]
                     test = test[test.uf.isin(REGIONS['Sul'])]
                 def record(name, group, prediction):
+                    if (target,start,spatial,name,group) in done:
+                        return
                     y = test[target].to_numpy()
                     prediction = np.maximum(np.asarray(prediction), 1e-8)
                     weekly=pd.Series(abs(y-prediction),index=test.week).groupby(level=0).mean().to_numpy()
@@ -50,14 +55,24 @@ def evaluate(frame):
                         'C':history+['sin','cos'],'D':history+['lag_qty','lag_speed','sin','cos']}.items():
                     x = train[cols]
                     for name, model in [('Poisson',make_pipeline(StandardScaler(),PoissonRegressor(alpha=.1))),
+                        ('XGBoost',XGBRegressor(objective='count:poisson',n_estimators=60,max_depth=3,n_jobs=2,random_state=42)),
                         ('RF',RandomForestRegressor(n_estimators=35,min_samples_leaf=12,random_state=42,n_jobs=2)),
                         ('HistGradientBoosting',HistGradientBoostingRegressor(loss='poisson',max_iter=60,max_leaf_nodes=10,random_state=42)),
                         ('LightGBM',LGBMRegressor(objective='poisson',n_estimators=60,num_leaves=10,verbosity=-1,n_jobs=2,random_state=42))]:
+                        if (target,start,spatial,name,group) in done:
+                            continue
+                        before=perf_counter()
                         model.fit(x, train[target])
                         record(name,group,model.predict(test[cols]))
+                        output[-1]['seconds']=perf_counter()-before
                         if name=='RF' and group=='D':
                             for col,importance in zip(cols,model.feature_importances_):
                                 output[-1]['importance_'+col]=float(importance)
+                    temporary=checkpoint.with_suffix('.tmp')
+                    temporary.write_text(json.dumps(output),encoding='utf8')
+                    temporary.replace(checkpoint)
+                    if (target,start,spatial,'Binomial negativa',group) in done:
+                        continue
                     scale = StandardScaler().fit(x)
                     model = sm.GLM(train[target],sm.add_constant(scale.transform(x)),family=sm.families.NegativeBinomial(alpha=1)).fit()
                     record('Binomial negativa',group,model.predict(sm.add_constant(scale.transform(test[cols]),has_constant='add')))
@@ -102,7 +117,10 @@ def run(root, warehouse, dest):
     angle=2*np.pi*panel.week.dt.dayofyear/365.25
     panel['sin'],panel['cos']=np.sin(angle),np.cos(angle)
     valid=panel[panel.observed.eq(7)].dropna()
-    scores=evaluate(valid)
+    checkpoint=dest/'scores-resume.json'
+    existing=dest/'research.json'
+    previous=json.loads(checkpoint.read_text(encoding='utf8')) if checkpoint.exists() else (json.loads(existing.read_text(encoding='utf8'))['scores'] if existing.exists() else [])
+    scores=evaluate(valid,previous,checkpoint)
     monthly=data[data.observed].assign(month=lambda x:x.day.dt.strftime('%Y-%m')).groupby(['month','uf'])[['qty','speed','crashes','serious']].sum().reset_index()
     centered=monthly[['qty','serious']]-monthly.groupby('uf')[['qty','serious']].transform('mean')
     profiles=monthly.groupby('uf')[['qty','speed','crashes','serious']].mean()
