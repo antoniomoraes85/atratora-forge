@@ -1,3 +1,8 @@
+# Revisão mobile — Vetor Viário
+
+- Navegação por seção, controles maiores, leitura de janelas por dia, ranking responsivo, prévia e compartilhamento de folders, correção de margens duplicadas.
+- Melhorias na navegação e legibilidade geral em celulares. Sem mudanças nas bases ou modelo.
+
 # Vitrine técnica — revisão dos ícones
 
 - Substitui miniaturas raster por sete ilustrações técnicas SVG individuais, maiores e com nitidez independente de resolução.

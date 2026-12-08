@@ -108,3 +108,7 @@
   .vf-shell-footer-inner {grid-template-columns:1fr;}
   .vf-shell-footer-links {justify-content:flex-start;}
 }
+
+/* Mobile shell: touch targets and readable type. The closed drawer is not focusable. */
+@media(max-width:900px){.vf-shell-sidebar:not(.is-open){visibility:hidden}.vf-shell-sidebar.is-open{visibility:visible}.vf-shell-header{min-height:60px;gap:8px;padding:8px 12px}.vf-shell-header-left{flex:1;min-width:0;gap:10px}.vf-shell-header-left>div{min-width:0}.vf-shell-header-title{font-size:16px;flex-wrap:wrap;gap:5px}.vf-shell-header-left p{max-width:100%;font-size:13px}.vf-shell-menu,.vf-shell-close{min-height:48px;min-width:48px;flex-shrink:0}.vf-shell-nav-item{min-height:48px;font-size:15px}.vf-shell-nav-label{font-size:12px}.vf-shell-sidebar-cta{min-height:48px;font-size:15px}.vf-shell-sidebar-note p{font-size:13px}.vf-shell-footer-links a{min-height:44px;font-size:14px}.vf-shell-footer-copy,.vf-shell-footer-disclaimer{font-size:13px}.vf-shell-footer{padding:20px 14px}}
+@media(max-width:560px){.vf-shell-header-left p,.vf-shell-version,.vf-shell-header-right{display:none}.vf-shell-header-title{font-size:17px}.vf-shell-header{min-height:60px}}

@@ -33,7 +33,7 @@ export const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       {isOpen && <button type="button" className="vf-shell-backdrop"
         aria-label="Fechar navegação" onClick={onClose} />}
       <aside className={`vf-shell-sidebar${isOpen ? ' is-open' : ''}`}
-        aria-label="Navegação principal">
+        id="vf-primary-navigation" aria-label="Navegação principal">
         <div className="vf-shell-logo-row">
           <NavLink to="/" onClick={onClose} aria-label="Vetor Forense — Home">
             <Logo size={46} />

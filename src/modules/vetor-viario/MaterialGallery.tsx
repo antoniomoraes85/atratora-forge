@@ -1,0 +1,24 @@
+import { useEffect, useRef, useState } from 'react';
+import { Download, FileText, Share2, X } from 'lucide-react';
+const materials=[{file:'ranking',name:'Demanda de atendimento no RS',desc:'Ranking das 13 delegacias e participação da DEL01-RS.'},{file:'folder-feed',name:'Panorama Brasil • RS • DEL01',desc:'Sinistros, gravidade e vítimas em perspectiva.'},{file:'folder-story',name:'Quando os sinistros acontecem?',desc:'Mapas de calor comparativos e leitura preventiva.'},{file:'causas',name:'Causas registradas na DEL01',desc:'Cinco causas mais frequentes em sinistros graves ou fatais.'},{file:'preditor',name:'Como interpretar o preditor',desc:'Exemplo experimental e desempenho no teste temporal.'}];
+type Material=typeof materials[number];
+const asset=(f:string)=>import.meta.env.BASE_URL+'vetor-viario/2026-10/'+f+'.svg';
+async function toPng(file:string){
+ const response=await fetch(asset(file));if(!response.ok)throw new Error('Não foi possível carregar o folder.');
+ const url=URL.createObjectURL(await response.blob());
+ try{const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d');if(!ctx)throw new Error('Conversão indisponível.');ctx.drawImage(im,0,0);const b=await new Promise<Blob>((resolve,reject)=>c.toBlob(v=>v?resolve(v):reject(new Error('Falha ao gerar PNG.')),'image/png'));return new File([b],file+'.png',{type:'image/png'});}finally{URL.revokeObjectURL(url);}
+}
+function download(file:File){const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+export function MaterialGallery(){
+ const [preview,setPreview]=useState<Material|null>(null);
+ const [prepared,setPrepared]=useState<File|null>(null);
+ const [status,setStatus]=useState('');
+ const [busy,setBusy]=useState(false);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const opener=useRef<HTMLButtonElement|null>(null);
+ useEffect(()=>{if(!preview)return;setPrepared(null);setStatus('');let canceled=false;toPng(preview.file).then(f=>{if(!canceled)setPrepared(f)}).catch(()=>{if(!canceled)setStatus('Não foi possível preparar o PNG. O SVG permanece disponível.');});if(!dialog.current?.open)dialog.current?.showModal();return()=>{canceled=true;};},[preview]);
+ const close=()=>{dialog.current?.close();setPreview(null);setPrepared(null);setStatus('');opener.current?.focus();};
+ const save=async(m:Material)=>{setBusy(true);setStatus('');try{download(await toPng(m.file));setStatus('PNG preparado para download.');}catch{setStatus('Não foi possível gerar PNG. Utilize o SVG.');}finally{setBusy(false);}};
+ const share=async()=>{if(!prepared)return;try{if(navigator.canShare?.({files:[prepared]})&&navigator.share){await navigator.share({files:[prepared],title:preview?.name});}else{download(prepared);setStatus('Compartilhamento direto indisponível. Envie o PNG baixado pelo WhatsApp.');}}catch(e){if(!(e instanceof DOMException&&e.name==='AbortError'))setStatus('Não foi possível compartilhar. Baixe o PNG.');}};
+ return <section className="vv-panel" id="materiais"><span className="vv-kicker"><FileText size={15}/> COMUNICAÇÃO CIENTÍFICA</span><h2>Materiais de divulgação</h2><p>Toque no folder para ampliar, baixar ou compartilhar pelo celular.</p><p role="status" className="vv-gallery-status">{preview?'':status}</p><div className="vv-material-grid">{materials.map(m=><article key={m.file}><button type="button" className="vv-preview" onClick={e=>{opener.current=e.currentTarget;setPreview(m);}} aria-label={'Ampliar '+m.name}><img src={asset(m.file)} alt={m.name} loading="lazy"/></button><div><h3>{m.name}</h3><p>{m.desc}</p><button type="button" className="vv-download" disabled={busy} onClick={()=>save(m)}><Download size={18}/> Baixar PNG</button><a className="vv-download" href={asset(m.file)} download>Baixar SVG</a></div></article>)}</div><p className="vv-foot">Fonte: Dados Abertos da PRF. Período jan/2024–out/2026. Análise independente.</p><dialog ref={dialog} className="vv-preview-dialog" onCancel={e=>{e.preventDefault();close();}} aria-label="Prévia do folder">{preview&&<><div className="vv-dialog-head"><h3>{preview.name}</h3><button type="button" onClick={close} aria-label="Fechar prévia"><X size={24}/></button></div><div className="vv-dialog-image"><img src={asset(preview.file)} alt={preview.name}/></div><div className="vv-dialog-actions"><button type="button" disabled={!prepared} onClick={share}><Share2 size={18}/> Compartilhar</button><button type="button" disabled={!prepared} onClick={()=>prepared&&download(prepared)}><Download size={18}/> PNG</button><a href={asset(preview.file)} download>SVG</a></div><p role="status">{status||(!prepared?'Preparando PNG…':'')}</p></>}</dialog></section>;
+}

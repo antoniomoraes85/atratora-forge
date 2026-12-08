@@ -28,8 +28,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           marginLeft: '292px',
         }}
       >
-        <Header onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)} />
-        <main style={{ flex: 1, padding: '32px 36px', maxWidth: '1440px', width: '100%', margin: '0 auto' }}>
+        <Header sidebarOpen={isSidebarOpen} onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)} />
+        <main className="vf-app-content" style={{ flex: 1, padding: '32px 36px', maxWidth: '1440px', width: '100%', margin: '0 auto' }}>
           {children}
         </main>
         <Footer />
@@ -40,9 +40,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           .app-main-content {
             margin-left: 0 !important;
           }
-          main {
-            padding: 20px 16px !important;
+          .vf-app-content {
+            min-width: 0;
+            padding: 16px 12px !important;
           }
+        }
+        @media (max-width: 480px) {
+          .vf-app-content { padding: 10px 8px !important; }
         }
       `}</style>
     </div>

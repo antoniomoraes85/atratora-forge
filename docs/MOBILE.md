@@ -1,0 +1,3 @@
+# Experiência mobile
+
+O shell usa padding apenas no conteúdo principal, não em todos os elementos main. O Vetor Viário usa cinco botões de seção no celular (até 700px), com estado preservado e sem ocultar os dados na versão desktop. A leitura por dia apresenta quatro janelas com alvos de toque grandes; a matriz semanal permanece acessível em detalhes. Ranking em duas linhas por delegacia; sem truncar valores. Prévia de folders em dialog nativo, PNG com compartilhamento de arquivos quando Web Share API permite; fallback para download. Fontes, limitações e métricas científicas permanecem disponíveis. Testar 320, 360, 390, 430 e 768 CSS px, além de desktop, zoom, toque, teclado e compartilhamento real em Android/iOS.

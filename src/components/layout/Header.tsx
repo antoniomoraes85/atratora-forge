@@ -6,18 +6,20 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
+  sidebarOpen?: boolean;
   title?: string;
   subtitle?: string;
 }
 
 export const Header = ({
   onToggleSidebar,
+  sidebarOpen = false,
   title = 'Vetor Forense',
   subtitle = 'Ferramentas técnicas e evolução em evidências digitais',
 }: HeaderProps) => (
   <header className="vf-shell-header">
     <div className="vf-shell-header-left">
-      <button type="button" className="vf-shell-menu" onClick={onToggleSidebar} aria-label="Abrir menu de navegação">
+      <button type="button" className="vf-shell-menu" onClick={onToggleSidebar} aria-label={sidebarOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"} aria-expanded={sidebarOpen} aria-controls="vf-primary-navigation">
         <Menu size={23} />
       </button>
       <div>
