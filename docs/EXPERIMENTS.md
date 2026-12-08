@@ -1,0 +1,1 @@
+# Resultados — parâmetros e protocolo em INFRACOES.md. Três origens temporais, quatro ablações e validação geográfica. Métricas por execução em public/vetor-viario/pesquisa/modelos.csv, controle sintético em simulacao.json. Junho/julho de 2026 já consultados. Nenhum candidato promovido.

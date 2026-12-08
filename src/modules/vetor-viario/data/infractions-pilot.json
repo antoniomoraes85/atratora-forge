@@ -1,6 +1,6 @@
 {
   "period": "2026-01-01 a 2026-07-31",
-  "source_status": "Arquivos fornecidos pelo usuário; hashes locais conferidos, equivalência com download oficial ainda pendente.",
+  "source_status": "Os sete CSVs do piloto coincidem por SHA-256 com os membros do arquivo oficial da PRF.",
   "months": [
     "2026-01",
     "2026-02",

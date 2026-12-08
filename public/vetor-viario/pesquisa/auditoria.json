@@ -1,0 +1,278 @@
+{
+  "audit": {
+    "rows": 25065921,
+    "repeated_or_missing": 0,
+    "missing_id": 0,
+    "bad": 0,
+    "missing_location": 0,
+    "bad_hour": 0
+  },
+  "files": [
+    {
+      "file": "infraçoes2024_01.csv",
+      "sha256": "50e07b9cb6bb6280287a52e5f22bfcfbc870df9118d72ac712ef2339fed175a4",
+      "rejected": 0,
+      "rows": 632663
+    },
+    {
+      "file": "infraçoes2024_02.csv",
+      "sha256": "50f62cc8dda6b67beb77c7a1a4f1c70c40e6238b1437aa68fa31707e4d2b4221",
+      "rejected": 0,
+      "rows": 564176
+    },
+    {
+      "file": "infraçoes2024_03.csv",
+      "sha256": "2f6490e6b52ed73baa0cdbbdbc01bf1e429a2cfdfecf211f878af3da866c8d6d",
+      "rejected": 0,
+      "rows": 653288
+    },
+    {
+      "file": "infraçoes2024_04.csv",
+      "sha256": "787ec36f9eb1c2d84f2d35d8bb9d382189a05de644057e2051e451355c99135d",
+      "rejected": 0,
+      "rows": 649949
+    },
+    {
+      "file": "infraçoes2024_05.csv",
+      "sha256": "4c855d921ca8cf69f9a4056edebb2cfc968ead80da20cb68c84461c6dd9aed32",
+      "rejected": 0,
+      "rows": 639541
+    },
+    {
+      "file": "infraçoes2024_07.csv",
+      "sha256": "44905561098024cbdcf2ba49a81d4e5b41c1515742018b13887256474217d9a3",
+      "rejected": 0,
+      "rows": 836554
+    },
+    {
+      "file": "infraçoes2024_08.csv",
+      "sha256": "0357faaa023295e6089e52f21ef25adc7ffb0b4be3c74b234d730707a7048e86",
+      "rejected": 0,
+      "rows": 915981
+    },
+    {
+      "file": "infraçoes2024_09.csv",
+      "sha256": "5107803cc9f86d7e9538257d76342f4a60ab4c6c050f3dc0fabdea8fe15ac7cb",
+      "rejected": 0,
+      "rows": 957494
+    },
+    {
+      "file": "infraçoes2024_10.csv",
+      "sha256": "4a7f1e6838ce0d610f19070be6a803450c2f99009820616e77fbcaf56a0d0f97",
+      "rejected": 0,
+      "rows": 898349
+    },
+    {
+      "file": "infraçoes2024_11.csv",
+      "sha256": "8a68e0f1768286dbc48cba232cb11925831dfe7640eb9f2aa3699644370945b9",
+      "rejected": 0,
+      "rows": 902342
+    },
+    {
+      "file": "infraçoes2024_12a.csv",
+      "sha256": "a40e43e7782af2b4555ade5ceb3d226ca162292c89ec31e80a7c586d2628da4a",
+      "rejected": 0,
+      "rows": 448366
+    },
+    {
+      "file": "infraçoes2024_12b.csv",
+      "sha256": "48dd9b901f6053b5c8b2d4134515c4e46b6b223b89c8e48351cc1249393bf211",
+      "rejected": 1,
+      "rows": 611318
+    },
+    {
+      "file": "infraçoes2025_01.csv",
+      "sha256": "81c7ca7d67e789161db960820189be758d99593ceb7822b5f0a651f3879fec20",
+      "rejected": 0,
+      "rows": 967342
+    },
+    {
+      "file": "infraçoes2025_02.csv",
+      "sha256": "8a1b2dd878828bf80efb55ca46ffa08b2f9d9d25dbcdbc6fb721cd2f6661c9e9",
+      "rejected": 0,
+      "rows": 862435
+    },
+    {
+      "file": "infraçoes2025_03.csv",
+      "sha256": "5be30ade7e042a6ffe99ca9d6576adec51bd5abb795fcc0d26195be680411eb3",
+      "rejected": 0,
+      "rows": 973481
+    },
+    {
+      "file": "infraçoes2025_04.csv",
+      "sha256": "2bdd1ff97214ee8ab7bd86eb3a45035ec1a29235265f0796be7590cd11f13f5d",
+      "rejected": 0,
+      "rows": 930973
+    },
+    {
+      "file": "infraçoes2025_05.csv",
+      "sha256": "8c7f33dd95cdd6ffcfb837468154d7e1e20b61db9d2ae737e14619c429ddb41c",
+      "rejected": 0,
+      "rows": 795497
+    },
+    {
+      "file": "infraçoes2025_06.csv",
+      "sha256": "7734ea906aebed4a1a5e710ce149d8bd1d25904ddd7256a33d4610c1669c3bf0",
+      "rejected": 0,
+      "rows": 786429
+    },
+    {
+      "file": "infraçoes2025_07.csv",
+      "sha256": "13ed7547df4fdac6f520638e110a1b3fab746f7944025fc7c0d3236a3bfaf87b",
+      "rejected": 0,
+      "rows": 851319
+    },
+    {
+      "file": "infraçoes2025_08.csv",
+      "sha256": "9c773684a09a5795461446e93f28e8b1aa8ee05d3e1b55c269bb53f05bb7871d",
+      "rejected": 0,
+      "rows": 859619
+    },
+    {
+      "file": "infraçoes2025_09.csv",
+      "sha256": "07604c63810364da1d2bb815ea6b17dd8e759a6c26834c7ed65cfc2de76d2754",
+      "rejected": 0,
+      "rows": 837293
+    },
+    {
+      "file": "infraçoes2025_10.csv",
+      "sha256": "68b515830d573088f55a57ea03560341309be6ec31b3a0a03b594c2c0c1264ef",
+      "rejected": 0,
+      "rows": 748769
+    },
+    {
+      "file": "infraçoes2025_11.csv",
+      "sha256": "4a8e0d6578d004fd840c60e53978968c5bf38b80cd8c504b6b7f54c7e71ee204",
+      "rejected": 0,
+      "rows": 569501
+    },
+    {
+      "file": "infraçoes2025_12.csv",
+      "sha256": "666b5b20279b5fa55ddae0997262ccdb74ea999345dcb7e48eff7c825f66dfdd",
+      "rejected": 0,
+      "rows": 1021816
+    },
+    {
+      "file": "infraçoes2026_01.csv",
+      "sha256": "74d5e08e6c03d0687d580f27384876a6c2afa5d14326dc41377a48ae95371c74",
+      "rejected": 0,
+      "rows": 976833
+    },
+    {
+      "file": "infraçoes2026_02.csv",
+      "sha256": "80e41e86686ca3a257dad942ac043a627e936bc9f621736a3ab292a03bb1311f",
+      "rejected": 0,
+      "rows": 906663
+    },
+    {
+      "file": "infraçoes2026_03.csv",
+      "sha256": "d3c069e2ae98d49f68a466536442647d74c4e41deb308fa310e4d8d25fb12749",
+      "rejected": 0,
+      "rows": 844162
+    },
+    {
+      "file": "infraçoes2026_04.csv",
+      "sha256": "04294dc16bcead8fb0927e394bbdcb86c0e5cf48a9b9d34e5c8959b3154e0b47",
+      "rejected": 0,
+      "rows": 952848
+    },
+    {
+      "file": "infraçoes2026_05.csv",
+      "sha256": "54451be03ad3fc942b427ed86c7a5d9a8a512e9a88f0e92afc2b86cab77d5993",
+      "rejected": 0,
+      "rows": 897839
+    },
+    {
+      "file": "infraçoes2026_06.csv",
+      "sha256": "f8ac7cab85eea621051555abcbd8c091969c57ccee7d72e552c4bc8077824653",
+      "rejected": 0,
+      "rows": 787960
+    },
+    {
+      "file": "infraçoes2026_07.csv",
+      "sha256": "c0763f9507bee1c76456065052afe1d04723abf962c3953d3ca154ece85d8357",
+      "rejected": 0,
+      "rows": 785121
+    }
+  ],
+  "missing_dates": [
+    "2024-06-01",
+    "2024-06-02",
+    "2024-06-03",
+    "2024-06-04",
+    "2024-06-05",
+    "2024-06-06",
+    "2024-06-07",
+    "2024-06-08",
+    "2024-06-09",
+    "2024-06-10",
+    "2024-06-11",
+    "2024-06-12",
+    "2024-06-13",
+    "2024-06-14",
+    "2024-06-15",
+    "2024-06-16",
+    "2024-06-17",
+    "2024-06-18",
+    "2024-06-19",
+    "2024-06-20",
+    "2024-06-21",
+    "2024-06-22",
+    "2024-06-23",
+    "2024-06-24",
+    "2024-06-25",
+    "2024-06-26",
+    "2024-06-27",
+    "2024-06-28",
+    "2024-06-29",
+    "2024-06-30"
+  ],
+  "pearson": 0.6232124324034419,
+  "spearman": 0.882477041958658,
+  "within_uf": 0.07043894646664382,
+  "lagged": 0.7275486364335059,
+  "pca": [
+    0.9389730216120267,
+    0.05418604545513457,
+    0.003502251624195231,
+    0.003338681308643427
+  ],
+  "clusters": {
+    "AC": 1,
+    "AL": 2,
+    "AM": 1,
+    "AP": 1,
+    "BA": 0,
+    "CE": 2,
+    "DF": 2,
+    "ES": 0,
+    "GO": 0,
+    "MA": 2,
+    "MG": 0,
+    "MS": 2,
+    "MT": 0,
+    "PA": 2,
+    "PB": 2,
+    "PE": 2,
+    "PI": 2,
+    "PR": 0,
+    "RJ": 0,
+    "RN": 2,
+    "RO": 2,
+    "RR": 1,
+    "RS": 0,
+    "SC": 0,
+    "SE": 1,
+    "SP": 0,
+    "TO": 2
+  },
+  "atypical": [
+    "AL",
+    "SE"
+  ],
+  "totals": {
+    "2024": 8710021,
+    "2025": 10204474,
+    "2026": 6151426
+  }
+}

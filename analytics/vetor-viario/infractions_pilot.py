@@ -90,6 +90,11 @@ def run(root,dest):
         results[name]=dict(alpha=alpha,validation=vm,test=metrics(panel.loc[test,'y'],model.predict(panel.loc[test,cols])))
     baseline=metrics(panel.loc[test,'y'],np.expm1(panel.loc[test,'hist']))
     out=dict(period='2026-01-01 a 2026-07-31',source_status='Arquivos fornecidos pelo usuário; hashes locais conferidos, equivalência com download oficial ainda pendente.',audit=audit,duplicate_hashes=duplicate,months=MONTHS,scopes=scopes,correlation=corr,experiment=dict(grain='UF × semana completa',train=int(train.sum()),validation=int(valid.sum()),test=int(test.sum()),test_events=int(panel.loc[test,'y'].sum()),baseline=baseline,models=results,availability='Datas de publicação por registro não disponíveis: experimento retrospectivo, não comprova desempenho em tempo real.'))
+    official = Path(__file__).resolve().parents[2] / 'public/vetor-viario/pesquisa/fontes.json'
+    if official.exists():
+        verified = {m['sha256'] for r in json.loads(official.read_text(encoding='utf8'))['archives'] for m in r['members']}
+        if all(a['sha256'] in verified for a in audit):
+            out['source_status'] = 'Os sete CSVs do piloto coincidem por SHA-256 com os membros do arquivo oficial da PRF.'
     dest.parent.mkdir(parents=True,exist_ok=True)
     if dest.exists(): raise FileExistsError(dest)
     dest.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')

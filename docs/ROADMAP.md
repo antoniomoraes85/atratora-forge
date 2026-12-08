@@ -93,3 +93,6 @@ Plano de lançamento e evolução contínua da plataforma **Vetor Forense**, des
 - [ ] Sincronização opcional segura em nuvem privada (Self-Hosted / Cloud da ATRATOR).
 - [ ] Suporte multi-idioma (Português, Espanhol, Inglês).
 - [ ] Suíte completa de auditoria, conformidade e certificação técnica.
+
+## Laboratório longitudinal
+Concluídos: ingestão, auditoria por hash, análises e ablações A–D. Pendentes: reconciliação com Anuário, vigência das circunscrições, exposição e teste prospectivo.

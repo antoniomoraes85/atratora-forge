@@ -1,0 +1,1 @@
+# Inventário — 31 arquivos de infrações, três datatran e seis bases por pessoa. Os hashes e URLs estão em public/vetor-viario/pesquisa/fontes.json e docs/vetor-viario/fontes-2026-10.json. Junho de 2024 ausente no ZIP oficial. Anuário 2025 supera os CSVs em 89. Normalização e granularidade em docs/INFRACOES.md.
